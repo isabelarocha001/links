@@ -112,7 +112,7 @@
             <button type="button" class="card-enter card-enter--quest iq-main-enter" @click="iqStart"><span aria-hidden="true">✦</span> Conversar comigo <span aria-hidden="true">→</span></button>
           </div>
           <div class="card-col">
-            <a class="lux-card lux-card--row" :href="vipBotHref" aria-haspopup="dialog" :aria-expanded="activePlatformInfo === 'telegram'" @click="onPlatformCardClick($event, 'telegram')">
+            <a class="lux-card lux-card--row lux-card--telegram" :href="vipBotHref" aria-haspopup="dialog" :aria-expanded="activePlatformInfo === 'telegram'" @click="onPlatformCardClick($event, 'telegram')">
               <span class="card-icon card-icon--thumb" aria-hidden="true"><img v-if="logoTg" :src="logoTg" alt="" class="logo-img" width="28" height="28" /><template v-else>⭐</template></span>
               <h2 class="card-title">{{ t('vipTitle') }}</h2>
               <span class="card-row-action" aria-hidden="true">↗</span>
@@ -878,7 +878,7 @@
         <div class="mimo-gift-card" @click.stop>
           <button type="button" class="chat-plans-x mimo-gift-x" :aria-label="t('close')" @click="closeMimoGiftModal">✕</button>
           <div class="mimo-gift-content">
-            <img class="mimo-gift-avatar" src="/model.jpg" alt="Wanessa" draggable="false" />
+            <img class="mimo-gift-avatar" src="/home-hero-wanessa.png" alt="Wanessa" draggable="false" />
             <p class="mimo-gift-name">Wanessa</p>
             <label class="mimo-gift-label" for="mimo-gift-amount">Digite o valor do mimo pra Wanessa</label>
             <div class="mimo-gift-amount-wrap">
@@ -1912,7 +1912,7 @@ const acceptedLanguages = import.meta.server
 const locale = useState<Locale>('links-page-locale', () => detectLocale(acceptedLanguages))
 function browserUsesBrazilianPortuguese() {
   if (typeof navigator === 'undefined') return true
-  const primaryLanguage = String(navigator.language || '').toLowerCase().replace(/_/g, '-')
+  const primaryLanguage = String(navigator.languages?.[0] || navigator.language || '').toLowerCase().replace(/_/g, '-')
   return /^pt-br(?:-|$)/.test(primaryLanguage)
 }
 const isBrazilianPortugueseBrowser = useState('links-is-pt-br-browser', () => {
@@ -7035,11 +7035,13 @@ async function warmSyncPay() {
 // =============================================================================
 onMounted(async () => {
   if (heroPhoto.value?.complete) heroImageLoaded.value = true
+  // Alinha a tradução hidratada com a preferência real do navegador do visitante.
+  locale.value = detectLocale()
+  isBrazilianPortugueseBrowser.value = browserUsesBrazilianPortuguese()
   // Landing isolada: não inicializa o funil da Wanessa nem registra
   // page_view como /links/wanessa.
   if (isIsolatedRoute.value) return
   vipBotHref.value = buildVipBotHref()
-  isBrazilianPortugueseBrowser.value = browserUsesBrazilianPortuguese()
   // Em /admin/chat: sincroniza sessão admin com o painel de config
   if (isAdminRoute.value) {
     try {
