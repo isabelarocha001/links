@@ -3623,7 +3623,7 @@ html, body {
   .page--intl-cards-centered > .container { max-width: 420px; }
   .page--intl-cards-centered .main-cards--offers { grid-template-columns: 1fr; max-width: 420px; }
   .page--intl-cards-centered .main-cards--offers > .card-col:last-child { grid-column: auto; width: auto; }
-  .page--intl-cards-centered .card-col .lux-card { min-height: 150px; }
+  .page--intl-cards-centered .card-col .lux-card { min-height: 80px; }
 }
 
 @media (max-width: 380px) {
@@ -3730,4 +3730,8 @@ html.platform-modal-open, body.platform-modal-open { overflow: hidden; }
   .platform-modal-enter-active, .platform-modal-leave-active { transition: none; }
   .photo-frame--loading::after { animation: none; }
   .hero-photo { transition: none; }
+}
+
+@media (max-width: 380px) {
+  .page--intl-cards-centered .main-cards .lux-card--row { min-height: 72px; }
 }
