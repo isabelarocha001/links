@@ -63,7 +63,7 @@
         <header class="hero">
           <div class="photo-stage">
             <div class="photo-frame" :class="{ 'photo-frame--loading': !heroImageLoaded }" :aria-busy="!heroImageLoaded">
-              <img ref="heroPhoto" src="/home-banner.png" class="hero-photo is-active" alt="" decoding="async" fetchpriority="high" draggable="false" @load="heroImageLoaded = true" @error="heroImageLoaded = true" />
+              <img ref="heroPhoto" src="/home-hero-wanessa.png" class="hero-photo is-active" alt="" decoding="async" fetchpriority="high" draggable="false" @load="heroImageLoaded = true" @error="heroImageLoaded = true" />
               <div class="photo-shine" aria-hidden="true"></div>
               <div class="photo-vignette" aria-hidden="true"></div>
             </div>
@@ -116,6 +116,20 @@
               <span class="card-icon card-icon--thumb" aria-hidden="true"><img v-if="logoTg" :src="logoTg" alt="" class="logo-img" width="28" height="28" /><template v-else>⭐</template></span>
               <h2 class="card-title">{{ t('vipTitle') }}</h2>
               <span class="card-row-action" aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="public-preview-cta"
+              :href="publicChannelHref"
+              target="_blank"
+              rel="noopener noreferrer"
+              @click="onCardClick('Canal Público', publicChannelHref)"
+            >
+              <span class="public-preview-cta__icon" aria-hidden="true"><img :src="logoTg" alt="" width="24" height="24" /></span>
+              <span class="public-preview-cta__copy">
+                <strong>{{ publicPreviewButtonLabel }}</strong>
+                <small>{{ publicPreviewButtonHint }}</small>
+              </span>
+              <span class="public-preview-cta__arrow" aria-hidden="true">↗</span>
             </a>
           </div>
         </section>
@@ -1873,7 +1887,25 @@ function iqGoWhatsApp() {
 
 const vipBotUrl = 'https://t.me/wanessavipxbot?start=pagina'
 const vipBotHref = ref(vipBotUrl)
+const publicChannelUrlBr = 'https://t.me/+yA5Y1pAWx5RlMWIx'
 const intlPublicChannelUrl = 'https://t.me/+2bYvtb_AA0AzMTcx'
+const publicChannelHref = computed(() => isBrazilianPortugueseBrowser.value ? publicChannelUrlBr : intlPublicChannelUrl)
+const publicPreviewButtonLabel = computed(() => ({
+  pt: 'Ver prévias grátis',
+  en: 'See free previews',
+  es: 'Ver avances gratis',
+  fr: 'Voir les aperçus gratuits',
+  de: 'Kostenlose Vorschauen ansehen',
+  it: 'Guarda le anteprime gratis',
+}[locale.value] || t('pubEnter')))
+const publicPreviewButtonHint = computed(() => ({
+  pt: 'Canal público do Telegram · veja antes de assinar',
+  en: 'Public Telegram channel · preview before subscribing',
+  es: 'Canal público de Telegram · mira antes de suscribirte',
+  fr: 'Canal public Telegram · découvrez avant de vous abonner',
+  de: 'Öffentlicher Telegram-Kanal · vor dem Abo ansehen',
+  it: 'Canale Telegram pubblico · guarda prima di abbonarti',
+}[locale.value] || t('pubDesc')))
 const acceptedLanguages = import.meta.server
   ? (useRequestHeaders(['accept-language'])['accept-language'] || '').split(',').map((value) => value.trim().split(';')[0]).filter(Boolean)
   : undefined
