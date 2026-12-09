@@ -1371,7 +1371,7 @@ const isAdminRoute = computed(() => {
 /** Rotas isoladas: só <NuxtPage />, sem shell da home */
 const isIsolatedRoute = computed(() => {
   const p = String(route.path || '').toLowerCase().replace(/\/+$/, '')
-  return p === '/telegram' || p === '/juliasales' || p === '/gestão' || p === '/gestao' || p === '/assinaturavip' || p === '/links/sofiabelluci'
+  return p === '/telegram' || p === '/juliasales' || p === '/gestão' || p === '/gestao' || p === '/assinaturavip' || p === '/sofiabelluci'
 })
 import '~/assets/css/links-page.css'
 
