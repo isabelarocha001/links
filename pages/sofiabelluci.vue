@@ -23,10 +23,6 @@ const socialLinks = computed(() => visibleLinks.value
   .filter((link) => ['Instagram', 'X'].includes(link.label))
   .sort((a, b) => ['X', 'Instagram'].indexOf(a.label) - ['X', 'Instagram'].indexOf(b.label)))
 
-useSeoMeta({
-  title: () => `${profile.value.name} | links oficiais`,
-  description: () => `Acesse o conteúdo e as redes oficiais de ${profile.value.name}.`,
-})
 </script>
 
 <template>

@@ -7358,31 +7358,46 @@ async function doSave() {
   } catch (e: any) { saveError.value = e?.data?.statusMessage || 'Erro ao salvar' }
   finally { loading.value = false }
 }
-const shareUrl = 'https://wanessabsx.vercel.app/'
-const shareImage = `${shareUrl}og-links-wanessa.jpg`
+const isSofiaProfileRoute = computed(() => route.path.toLowerCase().replace(/\/+$/, '') === '/sofiabelluci')
+const shareUrl = computed(() => isSofiaProfileRoute.value
+  ? 'https://wanessabsx.vercel.app/sofiabelluci'
+  : 'https://wanessabsx.vercel.app/')
+const shareImage = computed(() => isSofiaProfileRoute.value
+  ? 'https://wanessabsx.vercel.app/sofiabelluci.webp'
+  : `${shareUrl.value}og-links-wanessa.jpg`)
 useHead({
-  title: computed(() => t('shareTitle')),
+  title: computed(() => isSofiaProfileRoute.value ? 'Sofia Belluci | links oficiais' : t('shareTitle')),
   htmlAttrs: { lang: locale },
-  link: [{ rel: 'canonical', href: shareUrl }],
-  meta: [
-    { name: 'description', content: computed(() => t('shareDescription')) },
+  link: computed(() => [{ rel: 'canonical', href: shareUrl.value }]),
+  meta: computed(() => {
+    const title = isSofiaProfileRoute.value ? 'Sofia Belluci | links oficiais' : t('shareTitle')
+    const description = isSofiaProfileRoute.value
+      ? 'Acesse o conteúdo e as redes oficiais de Sofia Belluci.'
+      : t('shareDescription')
+    const imageAlt = isSofiaProfileRoute.value
+      ? 'Sofia Belluci na varanda com vista para o mar'
+      : 'Arte PrivSex com links de Wanessa para PrivSex e Telegram'
+
+    return [
+    { name: 'description', content: description },
     { name: 'theme-color', content: '#12081a' },
     { property: 'og:type', content: 'website' },
-    { property: 'og:title', content: computed(() => t('shareTitle')) },
-    { property: 'og:description', content: computed(() => t('shareDescription')) },
-    { property: 'og:url', content: shareUrl },
-    { property: 'og:site_name', content: 'Wanessa' },
-    { property: 'og:image', content: shareImage },
-    { property: 'og:image:type', content: 'image/jpeg' },
-    { property: 'og:image:width', content: '1200' },
-    { property: 'og:image:height', content: '630' },
-    { property: 'og:image:alt', content: 'Arte PrivSex com links de Wanessa para PrivSex e Telegram' },
+    { property: 'og:title', content: title },
+    { property: 'og:description', content: description },
+    { property: 'og:url', content: shareUrl.value },
+    { property: 'og:site_name', content: isSofiaProfileRoute.value ? 'Sofia Belluci' : 'Wanessa' },
+    { property: 'og:image', content: shareImage.value },
+    { property: 'og:image:type', content: isSofiaProfileRoute.value ? 'image/webp' : 'image/jpeg' },
+    { property: 'og:image:width', content: isSofiaProfileRoute.value ? '1122' : '1200' },
+    { property: 'og:image:height', content: isSofiaProfileRoute.value ? '1402' : '630' },
+    { property: 'og:image:alt', content: imageAlt },
     { name: 'twitter:card', content: 'summary_large_image' },
-    { name: 'twitter:title', content: computed(() => t('shareTitle')) },
-    { name: 'twitter:description', content: computed(() => t('shareDescription')) },
-    { name: 'twitter:image', content: shareImage },
-    { name: 'twitter:image:alt', content: 'Arte PrivSex com links de Wanessa para PrivSex e Telegram' },
-  ],
+    { name: 'twitter:title', content: title },
+    { name: 'twitter:description', content: description },
+    { name: 'twitter:image', content: shareImage.value },
+    { name: 'twitter:image:alt', content: imageAlt },
+    ]
+  }),
 })
 </script>
 <style scoped>
