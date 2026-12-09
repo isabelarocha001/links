@@ -7359,16 +7359,25 @@ async function doSave() {
   finally { loading.value = false }
 }
 const isSofiaProfileRoute = computed(() => route.path.toLowerCase().replace(/\/+$/, '') === '/sofiabelluci')
-const shareUrl = computed(() => isSofiaProfileRoute.value
+const canonicalUrl = computed(() => isSofiaProfileRoute.value
   ? 'https://wanessabsx.vercel.app/sofiabelluci'
   : 'https://wanessabsx.vercel.app/')
+const shareCacheKey = computed(() => {
+  const key = route.query.xv
+  return isSofiaProfileRoute.value && typeof key === 'string' && /^[A-Za-z0-9._-]{1,64}$/.test(key)
+    ? key
+    : ''
+})
+const shareUrl = computed(() => shareCacheKey.value
+  ? `${canonicalUrl.value}?xv=${encodeURIComponent(shareCacheKey.value)}`
+  : canonicalUrl.value)
 const shareImage = computed(() => isSofiaProfileRoute.value
-  ? 'https://wanessabsx.vercel.app/sofia-social-card.jpg'
-  : `${shareUrl.value}og-links-wanessa.jpg`)
+  ? `https://wanessabsx.vercel.app/sofia-social-card.jpg${shareCacheKey.value ? `?v=${encodeURIComponent(shareCacheKey.value)}` : ''}`
+  : `${canonicalUrl.value}og-links-wanessa.jpg`)
 useHead({
   title: computed(() => isSofiaProfileRoute.value ? 'Sofia Belluci | Meu lado exclusivo' : t('shareTitle')),
   htmlAttrs: { lang: locale },
-  link: computed(() => [{ rel: 'canonical', href: shareUrl.value }]),
+  link: computed(() => [{ rel: 'canonical', href: canonicalUrl.value }]),
   meta: computed(() => {
     const title = isSofiaProfileRoute.value ? 'Sofia Belluci | Meu lado exclusivo' : t('shareTitle')
     const description = isSofiaProfileRoute.value
