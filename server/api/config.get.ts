@@ -1,45 +1,61 @@
-/**
- * GET /api/config
- * Config pública da link page (nome, bio, links, quiz_enabled) via Supabase.
- */
-export default defineEventHandler(async () => {
+/** GET /api/config?profile=main|sofiabelluci */
+export default defineEventHandler(async (event) => {
+  const requestedProfile = getQuery(event).profile
+  const profileId = typeof requestedProfile === 'string' ? requestedProfile : 'main'
+
+  const defaults = {
+    main: {
+      name: 'Wanessa',
+      bio: 'língua bifurcada · o resto tu descobre 👅',
+      avatar_url: '',
+      highlight_label: 'PrivSex',
+      quiz_enabled: false,
+      links: [
+        { label: 'PrivSex', icon: '🔥', url: 'https://privsex.com/wanessa', enabled: true },
+        { label: 'Telegram VIP', icon: '⭐', url: '/assinaturavip', enabled: true },
+        { label: 'WhatsApp', icon: '💬', url: 'https://wa.me/5547992750967', enabled: false },
+      ],
+    },
+    sofiabelluci: {
+      name: 'Sofia Belluci',
+      bio: '',
+      avatar_url: '',
+      highlight_label: 'PrivSex',
+      quiz_enabled: false,
+      links: [
+        { label: 'PrivSex', icon: '🔥', url: 'https://privsex.com/sofiabelluci', enabled: true },
+        { label: 'Instagram', icon: '📸', url: 'https://www.instagram.com/sofi.abelluci/', enabled: true },
+        { label: 'X', icon: '𝕏', url: 'https://x.com/sofiabellucix', enabled: true },
+      ],
+    },
+  }
+
+  if (!Object.prototype.hasOwnProperty.call(defaults, profileId)) {
+    throw createError({ statusCode: 400, statusMessage: 'Perfil inválido.' })
+  }
+
+  const fallback = defaults[profileId as keyof typeof defaults]
   const supabase = useAnonSupabase()
   const { data, error } = await supabase
     .from('link_page_config')
     .select('name, bio, avatar_url, links, highlight_label, quiz_enabled, updated_at')
-    .eq('id', 'main')
-    .single()
-
-  const DEFAULT = {
-    name: 'Wanessa',
-    bio: 'língua bifurcada · o resto tu descobre 👅',
-    avatar_url: '',
-    highlight_label: 'PrivSex',
-    quiz_enabled: false,
-    links: [
-      { label: 'PrivSex', icon: '🔥', url: 'https://privsex.com/wanessa', enabled: true },
-      { label: 'Telegram VIP', icon: '⭐', url: '/assinaturavip', enabled: true },
-      { label: 'WhatsApp', icon: '💬', url: 'https://wa.me/5547992750967', enabled: false }
-    ]
-  }
+    .eq('id', profileId)
+    .maybeSingle()
 
   if (error || !data) {
-    return DEFAULT
+    if (error) console.error(`[api/config] Falha ao carregar perfil ${profileId}:`, error.message)
+    return fallback
   }
 
-  // Limpa bio genérica antiga do painel
   const bio = (data.bio || '').trim()
   if (!bio || /creator|conteúdo\s*&?\s*links|content\s*&?\s*links/i.test(bio)) {
-    data.bio = DEFAULT.bio
+    data.bio = fallback.bio
   }
 
-  // Garante highlight (fallback PrivSex)
   if (!data.highlight_label || !String(data.highlight_label).trim()) {
-    data.highlight_label = 'PrivSex'
+    data.highlight_label = fallback.highlight_label
   }
 
-  // Quiz desativado por padrão (coluna pode ainda não existir)
   data.quiz_enabled = data.quiz_enabled === true
-
   return data
 })
