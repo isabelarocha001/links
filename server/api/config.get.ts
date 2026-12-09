@@ -24,6 +24,7 @@ export default defineEventHandler(async (event) => {
       quiz_enabled: false,
       links: [
         { label: 'PrivSex', icon: '🔥', url: 'https://privsex.com/sofiabelluci', enabled: true },
+        { label: 'Telegram: canal de conteúdo', icon: '✈️', url: 'https://t.me/sofiabevip_bot?start=Pagina', enabled: true },
         { label: 'Instagram', icon: '📸', url: 'https://www.instagram.com/sofi.abelluci/', enabled: true },
         { label: 'X', icon: '𝕏', url: 'https://x.com/sofiabellucix', enabled: true },
       ],

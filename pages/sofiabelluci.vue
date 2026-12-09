@@ -6,6 +6,7 @@ const fallbackProfile: ProfileConfig = {
   name: 'Sofia Belluci',
   links: [
     { label: 'PrivSex', icon: '🔥', url: 'https://privsex.com/sofiabelluci', enabled: true },
+    { label: 'Telegram: canal de conteúdo', icon: '✈️', url: 'https://t.me/sofiabevip_bot?start=Pagina', enabled: true },
     { label: 'Instagram', icon: '📸', url: 'https://www.instagram.com/sofi.abelluci/', enabled: true },
     { label: 'X', icon: '𝕏', url: 'https://x.com/sofiabellucix', enabled: true },
   ] satisfies ProfileLink[],
@@ -17,6 +18,7 @@ const { data: profileData } = await useFetch<ProfileConfig>('/api/config', {
 const profile = computed(() => profileData.value ?? fallbackProfile)
 const visibleLinks = computed(() => profile.value.links.filter((link) => link.enabled !== false))
 const mainLink = computed(() => visibleLinks.value.find((link) => link.label === 'PrivSex'))
+const telegramLink = computed(() => visibleLinks.value.find((link) => link.label.startsWith('Telegram:')))
 const socialLinks = computed(() => visibleLinks.value
   .filter((link) => ['Instagram', 'X'].includes(link.label))
   .sort((a, b) => ['X', 'Instagram'].indexOf(a.label) - ['X', 'Instagram'].indexOf(b.label)))
@@ -73,6 +75,22 @@ useSeoMeta({
             <span class="card-row-action" aria-hidden="true">↗</span>
           </a>
         </div>
+        <div v-if="telegramLink" class="card-col">
+          <a
+            class="lux-card lux-card--row lux-card--telegram"
+            :href="telegramLink.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="card-icon card-icon--thumb sofia-telegram-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+                <path d="M21.7 3.3 18.5 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5 1 12c-1.1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.2.3Z" />
+              </svg>
+            </span>
+            <h2 class="card-title">{{ telegramLink.label }}</h2>
+            <span class="card-row-action" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </section>
 
       <footer class="bio-block">
@@ -114,6 +132,7 @@ useSeoMeta({
 .sofia-page .main-cards { width: 100%; max-width: 520px; margin-inline: auto; }
 .sofia-page .main-cards .lux-card--row { grid-template-columns: 56px minmax(0, 1fr) 28px; }
 .sofia-page .privsex-shirt-logo { color: #80d5ff; }
+.sofia-page .sofia-telegram-icon { color: #80d5ff; }
 .sofia-page .bio-block { border-top-color: rgba(79, 173, 255, .2); }
 .sofia-page .x-profile-link { border-color: rgba(79, 173, 255, .3); }
 .sofia-page .x-profile-link:hover { border-color: rgba(79, 173, 255, .62); }
