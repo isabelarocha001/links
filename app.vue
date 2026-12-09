@@ -7363,19 +7363,19 @@ const shareUrl = computed(() => isSofiaProfileRoute.value
   ? 'https://wanessabsx.vercel.app/sofiabelluci'
   : 'https://wanessabsx.vercel.app/')
 const shareImage = computed(() => isSofiaProfileRoute.value
-  ? 'https://wanessabsx.vercel.app/sofiabelluci.webp'
+  ? 'https://wanessabsx.vercel.app/sofia-social-card.jpg'
   : `${shareUrl.value}og-links-wanessa.jpg`)
 useHead({
-  title: computed(() => isSofiaProfileRoute.value ? 'Sofia Belluci | links oficiais' : t('shareTitle')),
+  title: computed(() => isSofiaProfileRoute.value ? 'Sofia Belluci | Meu lado exclusivo' : t('shareTitle')),
   htmlAttrs: { lang: locale },
   link: computed(() => [{ rel: 'canonical', href: shareUrl.value }]),
   meta: computed(() => {
-    const title = isSofiaProfileRoute.value ? 'Sofia Belluci | links oficiais' : t('shareTitle')
+    const title = isSofiaProfileRoute.value ? 'Sofia Belluci | Meu lado exclusivo' : t('shareTitle')
     const description = isSofiaProfileRoute.value
-      ? 'Acesse o conteúdo e as redes oficiais de Sofia Belluci.'
+      ? 'Descubra o que você não vê por aqui. Escolha assinar na PrivSex ou pelo Telegram.'
       : t('shareDescription')
     const imageAlt = isSofiaProfileRoute.value
-      ? 'Sofia Belluci na varanda com vista para o mar'
+      ? 'Sofia Belluci apresenta opções independentes de assinatura na PrivSex ou pelo Telegram'
       : 'Arte PrivSex com links de Wanessa para PrivSex e Telegram'
 
     return [
@@ -7387,9 +7387,9 @@ useHead({
     { property: 'og:url', content: shareUrl.value },
     { property: 'og:site_name', content: isSofiaProfileRoute.value ? 'Sofia Belluci' : 'Wanessa' },
     { property: 'og:image', content: shareImage.value },
-    { property: 'og:image:type', content: isSofiaProfileRoute.value ? 'image/webp' : 'image/jpeg' },
-    { property: 'og:image:width', content: isSofiaProfileRoute.value ? '1122' : '1200' },
-    { property: 'og:image:height', content: isSofiaProfileRoute.value ? '1402' : '630' },
+    { property: 'og:image:type', content: 'image/jpeg' },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
     { property: 'og:image:alt', content: imageAlt },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: title },
