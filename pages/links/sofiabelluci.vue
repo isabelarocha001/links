@@ -120,7 +120,7 @@ useSeoMeta({
 .sofia-page .bio-copy { color: rgba(191, 227, 255, .62); }
 @media (max-width: 700px) {
   .sofia-page .photo-frame { height: clamp(270px, 43dvh, 380px); aspect-ratio: auto; }
-  .sofia-page .hero-photo { object-fit: cover; object-position: center bottom; }
+  .sofia-page .hero-photo { object-fit: cover; object-position: center 65%; }
 }
 @media (max-width: 420px) {
   .sofia-page .container { padding-inline: 12px; }
