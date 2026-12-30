@@ -1837,8 +1837,22 @@ const linksMenu = ref<HTMLElement | null>(null)
 watch(linksMenu, (root, _, onCleanup) => {
   if (!root) return
   const stopMotion = mountLinkMotion(root)
-  const stopAudio = route.path === '/' ? mountLinkAudio(new Audio(soundtrack), document, (level: number) => {
-    heroPhoto.value?.closest<HTMLElement>('.photo-frame')?.style.setProperty('--rim-intensity', String(.49 + .49 * level))
+  let averageHigh = 0
+  let averageLow = 0
+  let lastSample = 0
+  const stopAudio = route.path === '/' ? mountLinkAudio(new Audio(soundtrack), document, (level: number, treble: number) => {
+    const style = heroPhoto.value?.closest<HTMLElement>('.photo-frame')?.style
+    if (!style) return
+    const now = performance.now()
+    const blend = 1 - Math.exp((lastSample - now) / 450)
+    lastSample = now
+    averageLow += (level - averageLow) * blend
+    averageHigh += (treble - averageHigh) * blend
+    const beat = Math.min(1, Math.max(0, (level - averageLow) * 5))
+    const shimmer = Math.min(1, Math.max(0, (treble - averageHigh) * 12))
+    style.setProperty('--beat-scale', (1 + beat * .012).toFixed(4))
+    style.setProperty('--treble', shimmer.toFixed(2))
+    style.setProperty('--rim-intensity', Math.min(1, .49 + .42 * level + .23 * shimmer).toFixed(2))
   }) : null
   onCleanup(() => {
     stopMotion()

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 // Open strokes avoid connecting the loose hair to the hand or the arm to the waist.
-const outline = 'M147 384 Q147 370 141 352 Q130 312 145 290 L158 270 Q155 255 154 236 L149 251 Q135 250 111 238 L101 235 M97 217 Q102 210 110 222 L136 229 C142 222 141 212 145 201 C149 195 153 189 154 182 C155 174 154 166 157 158 C161 145 166 134 173 127 Q179 121 189 120 C199 119 205 125 209 135 Q213 145 215 157 C219 166 216 179 214 186 L216 187 Q238 187 235 206 Q240 235 231 248 Q224 255 215 243 M207 230 Q207 252 216 269 Q236 295 231 318 Q228 354 212 385'
+const hairCurve = ' C149 195 153 189 154 182 C155 174 154 166 157 158 C161 145 166 134 173 127 Q179 121 189 120 C199 119 205 125 209 135 Q213 145 215 157 C219 166 216 179 214 186'
+const hair = 'M145 201' + hairCurve
+const outline = 'M147 384 Q147 370 141 352 Q130 312 145 290 L158 270 Q155 255 154 236 L149 251 Q135 250 111 238 L101 235 M97 217 Q102 210 110 222 L136 229 C142 222 141 212 145 201' + hairCurve + ' L216 187 Q238 187 235 206 Q240 235 231 248 Q224 255 215 243 M207 230 Q207 252 216 269 Q236 295 231 318 Q228 354 212 385'
 const exterior = 'M10 12H380V382H10Z ' + outline.replace('M97', 'L95 227 L97').replace('M207', 'L207') + ' Z'
 </script>
 
@@ -31,6 +33,8 @@ const exterior = 'M10 12H380V382H10Z ' + outline.replace('M97', 'L95 227 L97').r
         <use href="#wanessa-edge" stroke-width="1.8" style="filter:blur(.65px)"/>
       </g>
       <path d="M146 199 Q137 211 119 219 M146 201 Q141 213 132 223" fill="none" stroke="#72eaff" opacity=".58" stroke-width=".85" style="filter:blur(.6px)"/>
+      <path class="hair-light" :d="hair"
+        fill="none" stroke="#f6f3ff" stroke-width="2" stroke-linecap="round" />
     </svg>
     <svg class="marquee" viewBox="0 0 370 112" aria-hidden="true">
       <defs>
@@ -97,6 +101,23 @@ const exterior = 'M10 12H380V382H10Z ' + outline.replace('M97', 'L95 227 L97').r
   0%, 60%, 100% { transform: scale(.55); opacity: .55; }
   78% { transform: scale(1.2); opacity: 1; }
 }
+.hair-light { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hair-light {
+    opacity: var(--treble, 0);
+    filter: blur(1px);
+    transition: opacity 110ms ease-out;
+  }
+  .glimmer, .spark {
+    filter: brightness(calc(1 + var(--treble, 0) * 1.6)) drop-shadow(0 0 3px #ddcaff);
+    transition: filter 110ms ease-out;
+  }
+  .rim, :global(.photo-frame .hero-photo.is-active) {
+    transform-origin: 50% 45%;
+    transform: scale(var(--beat-scale, 1));
+    transition: transform 100ms ease-out, opacity 95ms ease-out;
+  }
+}
 .lighting {
   position: absolute;
   inset: 0;
@@ -122,7 +143,8 @@ const exterior = 'M10 12H380V382H10Z ' + outline.replace('M97', 'L95 227 L97').r
       height: max(100cqw, 100cqh);
       left: 50%;
       top: 45%;
-      transform: translate(-50%, -45%);
+      translate: -50% -45%;
+
     }
   }
   @supports not (width: 1cqw) {

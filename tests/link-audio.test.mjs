@@ -41,13 +41,14 @@ test('blocked autoplay retries on click and cleanup stops playback and further r
 
 test('music drives a single bass pulse loop only while visible and releases its context', async () => {
   let frame, closed = false
+  let spectrum = data => data.fill(255)
   const view = {
     AudioContext: class {
       state = 'running'
       sampleRate = 48000
       createMediaElementSource() { return { connect() {}, disconnect() {} } }
       createAnalyser() {
-        return { connect() {}, disconnect() {}, getByteFrequencyData(data) { data.fill(255) } }
+        return { connect() {}, disconnect() {}, getByteFrequencyData(data) { spectrum(data) } }
       }
       async close() { closed = true }
     },
@@ -57,10 +58,23 @@ test('music drives a single bass pulse loop only while visible and releases its 
   const doc = Object.assign(new EventTarget(), { defaultView: view, hidden: false })
   const audio = { async play() { this.paused = false }, pause() { this.paused = true }, paused: true }
   const levels = []
-  const cleanup = mountLinkAudio(audio, doc, level => levels.push(level))
+  const highs = []
+  const cleanup = mountLinkAudio(audio, doc, (level, treble) => {
+    levels.push(level)
+    highs.push(treble)
+  })
   await setImmediate()
   frame()
   assert.equal(levels.at(-1), 1)
+  // At 48 kHz and FFT size 1024, bins 86 through 213 are in 4–10 kHz.
+  spectrum = data => data.fill(0).fill(128, 86, 214)
+  frame()
+  assert.equal(levels.at(-1), 0)
+  assert.equal(highs.at(-1), 128 / 255)
+  spectrum = data => data.fill(255).fill(0, 86, 214)
+  frame()
+  assert.equal(levels.at(-1), 1)
+  assert.equal(highs.at(-1), 0)
   doc.hidden = true
   doc.dispatchEvent(new Event('visibilitychange'))
   assert.equal(frame, null)

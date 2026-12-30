@@ -1,5 +1,5 @@
-/** @param {(level: number) => void} [onBass] Normalized bass energy from 0 to 1. */
-export function mountLinkAudio(audio, doc, onBass) {
+/** @param {(level: number, treble: number) => void} [onLevels] Bass and treble magnitudes from 0 to 1. */
+export function mountLinkAudio(audio, doc, onLevels) {
   audio.loop = true
   audio.controls = false
   let disposed = false
@@ -7,12 +7,17 @@ export function mountLinkAudio(audio, doc, onBass) {
   const AudioContext = view?.AudioContext || view?.webkitAudioContext
   const reducedMotion = view?.matchMedia?.('(prefers-reduced-motion: reduce)')
   let context, analyser, source, bins, frame
+  let bassEnd, trebleStart
+  function mean(start, end) {
+    if (start >= end) return 0
+    let total = 0
+    for (let i = start; i < end; i++) total += bins[i]
+    return total / ((end - start) * 255)
+  }
   function sample() {
     if (disposed || doc.hidden || audio.paused) return
     analyser.getByteFrequencyData(bins)
-    let total = 0
-    for (let i = 1; i < bins.length; i++) total += bins[i]
-    onBass(total / ((bins.length - 1) * 255))
+    onLevels(mean(1, bassEnd), mean(trebleStart, bins.length))
     frame = view.requestAnimationFrame(sample)
   }
   function stopPulse() {
@@ -21,7 +26,7 @@ export function mountLinkAudio(audio, doc, onBass) {
   }
   async function syncPulse() {
     stopPulse()
-    if (!onBass || !AudioContext || reducedMotion?.matches || disposed || doc.hidden || audio.paused) return
+    if (!onLevels || !AudioContext || reducedMotion?.matches || disposed || doc.hidden || audio.paused) return
     try {
       context ??= new AudioContext()
       // Leave playback on the media element until Web Audio can output sound.
@@ -31,7 +36,10 @@ export function mountLinkAudio(audio, doc, onBass) {
         analyser = context.createAnalyser()
         analyser.fftSize = 1024
         analyser.smoothingTimeConstant = 0.72
-        bins = new Uint8Array(1 + Math.max(1, Math.floor(180 * analyser.fftSize / context.sampleRate)))
+        const hzPerBin = context.sampleRate / analyser.fftSize
+        bassEnd = 1 + Math.max(1, Math.floor(180 / hzPerBin))
+        trebleStart = Math.ceil(4000 / hzPerBin)
+        bins = new Uint8Array(Math.min(analyser.fftSize / 2, 1 + Math.floor(10000 / hzPerBin)))
         source = context.createMediaElementSource(audio)
         source.connect(context.destination)
         source.connect(analyser)
