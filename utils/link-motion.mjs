@@ -8,7 +8,7 @@ export function mountLinkMotion(root) {
   const listen = (el, type, fn, capture = false) =>
     el.addEventListener(type, fn, { signal: listeners.signal, passive: type !== 'click', capture })
   let point, down, suppress = false, scrolling = false, frame = 0, last = 0
-  let cards = [], bounds, dirty = true
+  let cards = [], bounds, zoom, dirty = true
   const springs = new Map()
   const spring = (el, key, target, dt) => {
     const state = springs.get(el)
@@ -34,18 +34,22 @@ export function mountLinkMotion(root) {
     last = now
     if (dirty) {
       bounds = root.getBoundingClientRect()
+      zoom = root.currentCSSZoom || 1
       cards = [...root.querySelectorAll('.offer-link')].map(el => {
         if (!springs.has(el)) springs.set(el, {})
         // The root is stationary. offset metrics exclude the card's own tilt.
-        return { el, x: bounds.left + el.offsetLeft, y: bounds.top + el.offsetTop,
+        return { el, x: el.offsetLeft, y: el.offsetTop,
           w: el.offsetWidth, h: el.offsetHeight }
       })
       dirty = false
     }
     const mouse = point?.type === 'mouse'
+    // Card offsets use local CSS pixels. Keep the viewport point for parallax.
+    const localX = point ? (point.x - bounds.left) / zoom : null
+    const localY = point ? (point.y - bounds.top) / zoom : null
     for (const { el, x, y, w, h } of cards) {
       if (!w || !h) continue
-      const dx = (point?.x ?? x) - x, dy = (point?.y ?? y) - y
+      const dx = (localX ?? x) - x, dy = (localY ?? y) - y
       const gap = Math.hypot(Math.max(-dx, dx-w, 0), Math.max(-dy, dy-h, 0))
       const weight = point ? Math.max(0, 1 - gap / (mouse ? 26 : 48)) : 0
       const light = spring(el, 'light', weight, dt)

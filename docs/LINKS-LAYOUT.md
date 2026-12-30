@@ -112,3 +112,9 @@ Base 32 testes. Novo teste de tests/links-scroll.test.mjs falhou antes, após aj
 Em components/OfferLink.vue, trocado somente o SVG da primeira opção pelo símbolo OnlyFans de Simple Icons. Nome e destino continuam PrivSex. Em assets/css/link-motion.css, azul elétrico, borda ciano e subtítulo claro no celular e PC, após descartar a prévia azul-gelo. Sem mudança de dimensões ou da foto. Risco de confusão entre a marca do ícone e o destino.
 
 Conferência no Chrome em 390x844 e 1366x768, com quatro opções visíveis. Build final, 33 testes e git diff --check aprovados. Conferidos SVG e cores do build no PC. Sessão administrativa local sem autenticação (401), página pública renderizada. Produção antes do envio em c41600f. Verificar integração Vercel após push.
+
+## 2026-12-30 — Escala para monitores grandes
+
+Base ccab80a confirmada nos dois domínios. A limitação fixa deixava o menu pequeno em monitores grandes. Após prévia, assets/css/link-motion.css amplia o conjunto acima de 1920 px e altura mínima de 900 px, limitado pela altura e por 2x. app.vue ajusta sizes para escolher a imagem existente de maior resolução. utils/link-motion.mjs converte o ponteiro para coordenadas locais preservando a paralaxe.
+
+Base 33 testes. tests/link-motion.test.mjs reproduziu a falha de iluminação em 2x. Ajustada a ordem de limpeza do teste após falha no teardown. 34 testes, build e git diff --check passaram. Chrome emulado mediu foto/botão em px: 4K 1289/1300, 3440x1440 1031/1040, Full HD 645/650, 390x844 390/390. Quatro links na primeira dobra, sem excesso horizontal. Ponteiro sintético a 75% do último cartão com luz ativa em ambos os monitores grandes. Sem teste físico ou em outros motores. Navegadores sem currentCSSZoom podem deslocar a luz. Publicação automática a confirmar.

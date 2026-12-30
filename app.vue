@@ -66,7 +66,7 @@
               <picture v-if="!heroFailed">
                 <source v-if="!heroUseOriginal" type="image/webp"
                   srcset="/wanessa-480.webp 480w, /wanessa-840.webp 840w, /wanessa-1254.webp 1254w"
-                  sizes="(min-width: 851px) and (min-height: 541px) min(42vw, 650px), min(100vw, 420px)" />
+                  sizes="(min-width: 1921px) and (min-height: 900px) min(33.86vw, 72.22vh, 1300px), (min-width: 851px) and (min-height: 541px) min(42vw, 650px), min(100vw, 420px)" />
                 <img ref="heroPhoto" src="/home-hero-wanessa.png" class="hero-photo is-active" alt=""
                   decoding="async" fetchpriority="high" draggable="false"
                   @load="heroImageLoaded = true" @error="heroFailed = true; heroImageLoaded = true" />

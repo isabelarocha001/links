@@ -44,8 +44,25 @@ function menu(t, reduced = true) {
     assert.equal(send('pointermove', 52), true, 'native scrolling must stay available')
     send('pointerup', 52)
   }
-  return { send, drag, cleanup, background, tick: () => render(16) }
+  return { send, drag, cleanup, background, root, card, tick: () => render(16) }
 }
+
+test('mouse lights the lower half of a card at 2x CSS zoom in local coordinates', t => {
+  const { root, card, tick, cleanup } = menu(t, false)
+  root.currentCSSZoom = 2
+  root.getBoundingClientRect = () => ({ left: 30, top: 50, width: 680, height: 200 })
+  Object.assign(card, { offsetLeft: 10, offsetTop: 20 })
+  const props = new Map()
+  card.style.setProperty = (key, value) => props.set(key, value)
+  window.dispatchEvent(Object.assign(new Event('pointermove'), {
+    pointerType: 'mouse', buttons: 0, clientX: 370, clientY: 210
+  }))
+  tick()
+  assert.ok(Number(props.get('--beam')) > 0, 'expected light at 75% of the visual card height')
+  assert.equal(props.get('--mx'), '160px')
+  assert.equal(props.get('--my'), '60px')
+  cleanup()
+})
 
 test('a touch drag cancels the synthetic click and leaves scrolling and the next tap intact', t => {
   const { send, drag, cleanup } = menu(t)

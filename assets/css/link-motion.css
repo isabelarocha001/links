@@ -239,3 +239,12 @@
   .page .container:has(#links-main-cards) > .links-gift-wrap{grid-column:2;grid-row:4}
   .page .container:has(#links-main-cards) > .bio-block{grid-column:2;grid-row:5}
 }
+
+/* Scale from Full HD, capped by available height and 2x. tan(atan2) yields a unitless ratio. */
+@media (min-width:1921px) and (min-height:900px) {
+  .page:not(.page--chat-landing) > .container:has(#links-main-cards) {
+    align-self:center;
+    min-height:auto;
+    zoom:clamp(1,min(tan(atan2(100vw,1920px)),tan(atan2(100svh,900px))),2);
+  }
+}
