@@ -184,7 +184,7 @@
             </a>
           </div>
         </section>
-        <footer v-if="isBrazilianPortugueseBrowser" class="bio-block">
+        <footer v-if="isBrazilianPortugueseBrowser" class="bio-block wanessa-socials">
           <p class="social-links-label">{{ t('socialLinksLabel') }}</p>
           <nav class="social-links" :aria-label="t('socialLinksNav')">
             <a class="x-profile-link" href="https://x.com/wanessabsx" target="_blank" rel="noopener noreferrer" :aria-label="t('xProfileLabel')">
@@ -192,7 +192,7 @@
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.451L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>
             </a>
-            <a class="x-profile-link" href="https://www.instagram.com/wanessa_bsx/" target="_blank" rel="noopener noreferrer" :aria-label="t('instagramProfileLabel')">
+            <a class="x-profile-link instagram-link" href="https://www.instagram.com/wanessa_bsx/" target="_blank" rel="noopener noreferrer" :aria-label="t('instagramProfileLabel')">
               <svg class="instagram-profile-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor" stroke="none"/>
               </svg>
