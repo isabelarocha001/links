@@ -5,6 +5,25 @@ import { parse } from 'postcss'
 
 const css = file => readFileSync(new URL('../assets/css/' + file, import.meta.url), 'utf8')
 
+test('mobile links keep a subtle top glow without the lower wave', () => {
+  const compact = value => value.replace(/\s+/g, '')
+  const query = '(max-width:700px), (max-width:950px) and (max-height:540px) and (pointer:coarse)'
+  const glow = '.page:has(#links-main-cards)>.bg-glow'
+  const mobile = {}
+  parse(css('link-motion.css')).walkAtRules('media', media => {
+    if (compact(media.params) !== compact(query)) return
+    media.walkDecls(decl => {
+      const selector = compact(decl.parent.selector)
+      if (selector === glow && decl.prop === 'background') mobile.background = compact(decl.value)
+      if (selector === glow + '::after' && decl.prop === 'content') mobile.content = decl.value
+    })
+  })
+  assert.deepEqual(mobile, {
+    background: compact('radial-gradient(ellipse 56% 38% at 50% 4%,rgba(41,88,255,.2) 0%,transparent 72%)'),
+    content: 'none'
+  })
+})
+
 test('background waves are shared across sizes and extend to 168vw on mobile', () => {
   const sheet = parse(css('link-motion.css'))
   const shared = sheet.nodes.find(rule =>

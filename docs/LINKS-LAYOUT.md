@@ -100,3 +100,9 @@ Base 1c1255e, publicação anterior bloqueada na Vercel. O CSS das ondas era exc
 Base 726c3b4 confirmada nos dois domínios. Relato de piscadas em repouso só na foto. Sem recarga observada. Hipótese de composição gráfica, sem reprodução física. Em components/HeroRim.vue até 700 px a luz usa composição normal e a foto de picture dispensa o filtro de contraste e saturação. Pode haver leve diferença de brilho. Mantidos contorno, pulso, fundo e desktop. Sem alteração de checkout.
 
 Base 31/31. tests/hero-rim.test.mjs falhou antes pelas regras ausentes. Após ajuste, 32/32 e build passaram. Chrome emulado 390x844 em repouso, 16 capturas antes e 16 depois (estas com reação ao áudio), sem foto preta nos dois conjuntos. Estilos confirmados em 360x800 e 1366x768. Pendente publicação automática e validação no aparelho afetado, observando a foto antes e após iniciar a música por vários ciclos.
+
+## 2026-12-30 — Contraste do fundo no celular
+
+Produção confirmada nos dois domínios em c41600fd85ce após falha anterior da integração automática. Em assets/css/link-motion.css o brilho azul inferior introduzido em 726c3b4 dificultava a leitura. Restaurado o gradiente superior de 1c1255e e retirada a onda inferior em larguras até 700 px ou toque com ponteiro grosseiro até 950x540. Janelas estreitas também usam o layout móvel. Foto, cartões e checkout preservados.
+
+Base 32 testes. Novo teste de tests/links-scroll.test.mjs falhou antes, após ajuste 33/33 e build passaram. Chrome emulado confirmou gradiente superior sem onda inferior em 390x844 e 844x390, fundo original em 1366x768 e quatro links nos três tamanhos. Sem aparelho físico. Publicação pendente.
