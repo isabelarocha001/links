@@ -77,6 +77,18 @@
   .container:has(> .links-gift-wrap) .links-gift-wrap {margin-top:0}
 }
 @media (max-width:700px) {
+  .page:not(.page--chat-landing) > .container:has(#links-main-cards) {
+    padding-top:env(safe-area-inset-top, 0px);
+  }
+  /* Keep the glow in the document when Chrome collapses its address bar. */
+  .page:has(#links-main-cards) > .bg-glow {
+    position:absolute;
+    height:100svh;
+  }
+  .page.links-scrolling .photo-frame :is(.photo-shine,.rim,.wash,.spark,.glimmer),
+  .page.links-scrolling #links-main-cards :is(.offer-link,.edge-spark,.glint,.stamp) {
+    animation-play-state:paused;
+  }
   #links-main-cards {
     --room: calc(100svh - clamp(120px, 100svh - 367px, 430px) - 96px - var(--gift-room, 0px) - max(0px, env(safe-area-inset-top, 0px) - 12px) - env(safe-area-inset-bottom, 0px));
     --space: clamp(6px, calc((var(--room) - 236px) / 5), 11px);

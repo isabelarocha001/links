@@ -16,12 +16,20 @@ function menu(t, reduced = true) {
   card.querySelector = () => null
   const background = new Box()
   const root = new Box()
-  root.closest = () => ({ querySelector: () => background })
+  const classes = new Set()
+  const page = {
+    querySelector: () => background,
+    classList: { add: k => classes.add(k), remove: k => classes.delete(k) },
+  }
+  root.closest = () => page
   Object.assign(card, { offsetLeft: 0, offsetTop: 0, offsetWidth: 320, offsetHeight: 80 })
   root.querySelectorAll = selector => selector === '.offer-link' ? [card] : []
   root.contains = node => node === card
   const media = Object.assign(new EventTarget(), { matches: reduced })
-  const window = Object.assign(new EventTarget(), { matchMedia: () => media })
+  const mobile = { matches: true }
+  const window = Object.assign(new EventTarget(), {
+    matchMedia: query => query.includes('max-width') ? mobile : media,
+  })
   const document = Object.assign(new EventTarget(), { hidden: false, visibilityState: 'visible' })
   const mocks = { window, document, Element: Box, requestAnimationFrame: fn => { render = fn; return 1 }, cancelAnimationFrame() {} }
   for (const [key, value] of Object.entries(mocks)) {
@@ -44,8 +52,30 @@ function menu(t, reduced = true) {
     assert.equal(send('pointermove', 52), true, 'native scrolling must stay available')
     send('pointerup', 52)
   }
-  return { send, drag, cleanup, background, root, card, tick: () => render(16) }
+  return { send, drag, cleanup, background, root, card, mobile, classes, tick: () => render(16) }
 }
+
+test('mobile scroll pauses through inertia and cleans up without affecting desktop', t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const { classes, mobile, cleanup } = menu(t, false)
+  const scroll = () => window.dispatchEvent(new Event('scroll'))
+  const paused = () => classes.has('links-scrolling')
+  scroll()
+  t.mock.timers.tick(120)
+  scroll()
+  t.mock.timers.tick(120)
+  assert.ok(paused())
+  t.mock.timers.tick(40)
+  assert.ok(!paused())
+  mobile.matches = false
+  scroll()
+  assert.ok(!paused())
+  mobile.matches = true
+  scroll()
+  assert.ok(paused())
+  cleanup()
+  assert.ok(!paused())
+})
 
 test('mouse lights the lower half of a card at 2x CSS zoom in local coordinates', t => {
   const { root, card, tick, cleanup } = menu(t, false)
@@ -94,6 +124,29 @@ test('native scrolling can cancel a touch without triggering a link', t => {
   send('pointerup')
   assert.equal(send('click'), true)
   cleanup()
+})
+
+test('native touchmove after pointer cancellation keeps waves still and allows the next tap', t => {
+  const { send, background, tick, cleanup } = menu(t, false)
+  try {
+    send('pointerdown')
+    assert.equal(send('pointermove', 52), true)
+    tick()
+    assert.notEqual(background.style.translate, '0px 0px')
+    send('pointercancel', 52)
+    window.dispatchEvent(Object.assign(new Event('touchmove'), {
+      touches: [{ clientX: 50, clientY: 68 }]
+    }))
+    tick()
+    assert.equal(background.style.translate, '0px 0px')
+    window.dispatchEvent(new Event('touchend'))
+    assert.equal(send('click', 68), false)
+    send('pointerdown')
+    send('pointerup')
+    assert.equal(send('click'), true)
+  } finally {
+    cleanup()
+  }
 })
 
 test('touch moves background waves and releases them after a drag', t => {

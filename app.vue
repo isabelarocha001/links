@@ -1837,10 +1837,12 @@ const linksMenu = ref<HTMLElement | null>(null)
 watch(linksMenu, (root, _, onCleanup) => {
   if (!root) return
   const stopMotion = mountLinkMotion(root)
+  const linksPage = root.closest('.page')
   let averageHigh = 0
   let averageLow = 0
   let lastSample = 0
   const stopAudio = route.path === '/' ? mountLinkAudio(new Audio(soundtrack), document, (level: number, treble: number) => {
+    if (linksPage?.classList.contains('links-scrolling')) return
     const style = heroPhoto.value?.closest<HTMLElement>('.photo-frame')?.style
     if (!style) return
     const now = performance.now()

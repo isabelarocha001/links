@@ -5,6 +5,17 @@ import { parse } from 'postcss'
 
 const css = file => readFileSync(new URL('../assets/css/' + file, import.meta.url), 'utf8')
 
+test('mobile photo starts at the safe inset and native scrolling pauses decorative animations', () => {
+  const rules = parse(css('link-motion.css')).nodes
+    .filter(node => node.name === 'media' && node.params === '(max-width:700px)')
+    .flatMap(node => node.nodes)
+  const has = (target, prop, value) => rules.some(rule => rule.selector?.includes(target) &&
+    rule.nodes.some(decl => decl.prop === prop && decl.value === value))
+  assert.ok(has('.container:has(#links-main-cards)', 'padding-top', 'env(safe-area-inset-top, 0px)'))
+  assert.ok(has('.links-scrolling .photo-frame', 'animation-play-state', 'paused'))
+  assert.ok(has('.links-scrolling #links-main-cards', 'animation-play-state', 'paused'))
+})
+
 test('mobile links keep a subtle top glow without the lower wave', () => {
   const compact = value => value.replace(/\s+/g, '')
   const query = '(max-width:700px), (max-width:950px) and (max-height:540px) and (pointer:coarse)'

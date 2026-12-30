@@ -3,11 +3,13 @@ const clamp = (v, min, max) => Math.min(max, Math.max(min, v))
 // Positions are sampled once per frame, not once per input event.
 export function mountLinkMotion(root) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const background = root.closest?.('.page')?.querySelector('.bg-glow')
+  const mobile = window.matchMedia('(max-width: 700px)')
+  const page = root.closest?.('.page')
+  const background = page?.querySelector('.bg-glow')
   const listeners = new AbortController()
   const listen = (el, type, fn, capture = false) =>
     el.addEventListener(type, fn, { signal: listeners.signal, passive: type !== 'click', capture })
-  let point, down, suppress = false, scrolling = false, frame = 0, last = 0
+  let point, down, suppress = false, frame = 0, last = 0, scrollTimer = null
   let cards = [], bounds, zoom, dirty = true
   const springs = new Map()
   const spring = (el, key, target, dt) => {
@@ -76,21 +78,20 @@ export function mountLinkMotion(root) {
     }
     if (!frame) last = 0
   }
-  function follow(e, type = e.pointerType) {
-    point = { x: e.clientX, y: e.clientY, type }
+  function follow(e) {
+    point = { x: e.clientX, y: e.clientY, type: e.pointerType }
     if (down && Math.hypot(point.x-down.x, point.y-down.y) > 10) suppress = true
     schedule()
   }
   function release() {
     down = point = null
-    scrolling = false
     schedule()
   }
   listen(root, 'pointerdown', e => {
     if (!e.isPrimary) { suppress = true; release(); return }
     const el = e.target.closest('.offer-link')
     if (!el || !root.contains(el) || e.button !== 0) return
-    suppress = scrolling = false
+    suppress = false
     dirty = true
     down = { el, id:e.pointerId, x:e.clientX, y:e.clientY }
     follow(e)
@@ -121,26 +122,31 @@ export function mountLinkMotion(root) {
   listen(window, 'pointercancel', e => {
     if (e.pointerId !== down?.id) return
     suppress = true
-    scrolling = e.pointerType === 'touch'
-    down = point = null
-    schedule()
+    release()
   })
-  // Native scrolling cancels the pointer stream. Passive touch events continue
-  // the lighting only, never taking over panning, zooming or link activation.
-  listen(window, 'touchmove', e => {
-    if (scrolling && e.touches.length === 1) follow(e.touches[0], 'touch')
-  })
-  for (const name of ['touchend','touchcancel']) listen(window,name,()=>{ if (scrolling) release() })
   listen(root,'click',e=>{
     if (suppress && e.detail !== 0) {
       e.preventDefault()
       e.stopImmediatePropagation()
     }
   },true)
-  listen(window,'pointerout',e=>{ if (!e.relatedTarget && !down && !scrolling) release() })
+  listen(window,'pointerout',e=>{ if (!e.relatedTarget && !down) release() })
   listen(window,'blur',release)
   const refresh = () => { dirty=true; if (point) schedule() }
-  listen(window,'scroll',refresh,true)
+  function finishScroll() {
+    if (scrollTimer === null) return
+    clearTimeout(scrollTimer)
+    scrollTimer = null
+    page.classList.remove('links-scrolling')
+  }
+  listen(window, 'scroll', e => {
+    refresh()
+    if (e.target !== document && e.target !== window) return
+    if (!mobile.matches || reduce.matches || document.hidden || !page?.classList) return
+    if (scrollTimer === null) page.classList.add('links-scrolling')
+    else clearTimeout(scrollTimer)
+    scrollTimer = setTimeout(finishScroll, 160)
+  }, true)
   listen(window,'resize',refresh)
   const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(refresh) : null
   observer?.observe(root)
@@ -148,7 +154,7 @@ export function mountLinkMotion(root) {
     cancelAnimationFrame(frame)
     frame = last = 0
     point = down = null
-    scrolling = false
+    finishScroll()
     for (const el of springs.keys()) {
       el.style.transform = ''
       for (const key of ['--beam','--mx','--my','--tilt-x','--tilt-y']) el.style.removeProperty(key)
