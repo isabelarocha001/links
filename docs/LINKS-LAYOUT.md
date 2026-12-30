@@ -68,3 +68,7 @@ Validação em tests/hero-rim.test.mjs e tests/link-audio.test.mjs. Base 16 test
 
 ### 2026-12-30 — Publicação conjunta da capa e do Mimo
 Base GitHub e produção 748ca0b. Recorte de publicação sem UTMs e sem mídia privada. A capa tem movimento ambiente sem o MP3. Build completo e 16 testes aprovados nesta seleção. A primeira tentativa de build foi interrompida pelo tratamento de stderr no PowerShell, repetida com sucesso. No Chrome 390×844, tests/mimo-motion.browser.js simulou 91 alturas com dx máximo 3,47 px, dy 4 px e variação da distância inferior 0 px. Conferir a versão no endpoint de versão e o modal em produção após o push. Sem teste em aparelho físico.
+
+### 2026-12-30 — Trilha pública e Instagram
+Deploy anterior 75bbd87, dpl_FZyfsozSKM5BWd1b7gJhPyW7sKvZ, confirmado na produção com capa e teclado. O glob opcional ignorava a falta do arquivo de áudio na Vercel. Após pedido explícito de publicação da música, app.vue importa obrigatoriamente assets/links-theme.mp3, cópia pública sem os metadados da origem e com o mesmo hash do fluxo de áudio. Original privado continua ignorado. Corrigido destino do Instagram da home.
+tests/links-release.test.mjs falhou nos dois casos antes e passou depois. 18 testes e build aprovados. Chrome local com gesto, áudio 200/206, 11 níveis de graves, link novo e nenhum controle visível. Autoplay depende do navegador. Validar versão e reprodução após publicação.

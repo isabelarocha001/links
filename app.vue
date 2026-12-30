@@ -193,7 +193,7 @@
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.451L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>
             </a>
-            <a class="x-profile-link instagram-link" href="https://www.instagram.com/wanessa_bsx/" target="_blank" rel="noopener noreferrer" :aria-label="t('instagramProfileLabel')">
+            <a class="x-profile-link instagram-link" href="https://www.instagram.com/nessabsx/" target="_blank" rel="noopener noreferrer" :aria-label="t('instagramProfileLabel')">
               <svg class="instagram-profile-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor" stroke="none"/>
               </svg>
@@ -1326,6 +1326,7 @@ const isIsolatedRoute = computed(() => {
 })
 import '~/assets/css/links-page.css'
 import '~/assets/css/link-motion.css'
+import soundtrack from './assets/links-theme.mp3?url'
 import { mountLinkAudio } from '~/utils/link-audio.mjs'
 import { mountLinkMotion } from '~/utils/link-motion.mjs'
 import { bindMimoViewport } from '~/utils/mimo-viewport.mjs'
@@ -1833,13 +1834,10 @@ function iqGoWhatsApp() {
 }
 
 const linksMenu = ref<HTMLElement | null>(null)
-const [soundtrack] = Object.values(import.meta.glob<string>('./assets/links-background.mp3', {
-  eager: true, query: '?url', import: 'default',
-}))
 watch(linksMenu, (root, _, onCleanup) => {
   if (!root) return
   const stopMotion = mountLinkMotion(root)
-  const stopAudio = soundtrack && route.path === '/' ? mountLinkAudio(new Audio(soundtrack), document, (level: number) => {
+  const stopAudio = route.path === '/' ? mountLinkAudio(new Audio(soundtrack), document, (level: number) => {
     heroPhoto.value?.closest<HTMLElement>('.photo-frame')?.style.setProperty('--rim-intensity', String(.49 + .49 * level))
   }) : null
   onCleanup(() => {
