@@ -76,6 +76,7 @@ const pt: Dict = {
   platformTelegramTitle: 'Meu canal VIP privado',
   platformInfoTelegram: 'O acesso ao canal VIP é pago. Tem conteúdo novo toda semana; no Telegram, você verá a oferta, os planos e os valores.',
   platformAccessTelegram: 'Ver oferta VIP e planos →',
+  privateChatSubtitle: 'Converse comigo no privado',
   socialLinksLabel: 'Minhas redes sociais',
   socialLinksNav: 'Redes sociais',
   xProfileLabel: 'Perfil no X',
@@ -344,7 +345,7 @@ const es: Dict = {
   platformTelegramTitle: 'Mi canal VIP privado',
   platformInfoTelegram: 'El acceso al canal VIP requiere una suscripción de pago. Telegram muestra la oferta, los planes y los precios. Hay contenido nuevo cada semana.',
   platformAccessTelegram: 'Ver oferta VIP y planes →',
-  socialLinksLabel: 'Encu\u00e9ntrame en redes',
+  socialLinksLabel: 'Mis redes sociales',
   socialLinksNav: 'Redes sociales',
   xProfileLabel: 'Perfil en X',
   instagramProfileLabel: 'Perfil de Instagram',
@@ -649,6 +650,10 @@ const it: Dict = {
 
 const nl: Dict = {
   ...en,
+  socialLinksLabel: 'Mijn sociale media',
+  socialLinksNav: 'Mijn sociale media',
+  xProfileLabel: 'Wanessa | X',
+  instagramProfileLabel: 'Wanessa | Instagram',
   retryPhoto: 'Foto opnieuw laden',
   linksOffline: 'Je bent offline. Controleer je internetverbinding en probeer het opnieuw.',
   shareTitle: 'Wanessa | Officiële links',
@@ -665,6 +670,10 @@ const nl: Dict = {
 
 const sv: Dict = {
   ...en,
+  socialLinksLabel: 'Mina sociala medier',
+  socialLinksNav: 'Mina sociala medier',
+  xProfileLabel: 'Wanessa | X',
+  instagramProfileLabel: 'Wanessa | Instagram',
   retryPhoto: 'Försök läsa in fotot igen',
   linksOffline: 'Du är offline. Kontrollera din internetanslutning och försök igen.',
   shareTitle: 'Wanessa | Officiella länkar',
@@ -681,6 +690,10 @@ const sv: Dict = {
 
 const no: Dict = {
   ...en,
+  socialLinksLabel: 'Mine sosiale medier',
+  socialLinksNav: 'Mine sosiale medier',
+  xProfileLabel: 'Wanessa | X',
+  instagramProfileLabel: 'Wanessa | Instagram',
   retryPhoto: 'Prøv å laste inn bildet på nytt',
   linksOffline: 'Du er frakoblet. Sjekk internettforbindelsen og prøv igjen.',
   shareTitle: 'Wanessa | Offisielle lenker',
@@ -697,6 +710,10 @@ const no: Dict = {
 
 const da: Dict = {
   ...en,
+  socialLinksLabel: 'Mine sociale medier',
+  socialLinksNav: 'Mine sociale medier',
+  xProfileLabel: 'Wanessa | X',
+  instagramProfileLabel: 'Wanessa | Instagram',
   retryPhoto: 'Prøv at indlæse billedet igen',
   linksOffline: 'Du er offline. Tjek din internetforbindelse, og prøv igen.',
   shareTitle: 'Wanessa | Officielle links',
@@ -713,6 +730,10 @@ const da: Dict = {
 
 const fi: Dict = {
   ...en,
+  socialLinksLabel: 'Somekanavani',
+  socialLinksNav: 'Somekanavani',
+  xProfileLabel: 'Wanessa | X',
+  instagramProfileLabel: 'Wanessa | Instagram',
   retryPhoto: 'Yritä ladata kuva uudelleen',
   linksOffline: 'Ei verkkoyhteyttä. Tarkista internetyhteytesi ja yritä uudelleen.',
   shareTitle: 'Wanessa | Viralliset linkit',
@@ -729,6 +750,10 @@ const fi: Dict = {
 
 const pl: Dict = {
   ...en,
+  socialLinksLabel: 'Moje social media',
+  socialLinksNav: 'Moje social media',
+  xProfileLabel: 'Wanessa | X',
+  instagramProfileLabel: 'Wanessa | Instagram',
   retryPhoto: 'Spróbuj ponownie wczytać zdjęcie',
   linksOffline: 'Brak połączenia. Sprawdź połączenie z internetem i spróbuj ponownie.',
   shareTitle: 'Wanessa | Oficjalne linki',
@@ -745,6 +770,10 @@ const pl: Dict = {
 
 const cs: Dict = {
   ...en,
+  socialLinksLabel: 'Moje sociální sítě',
+  socialLinksNav: 'Moje sociální sítě',
+  xProfileLabel: 'Wanessa | X',
+  instagramProfileLabel: 'Wanessa | Instagram',
   retryPhoto: 'Zkusit znovu načíst fotku',
   linksOffline: 'Jste offline. Zkontrolujte připojení k internetu a zkuste to znovu.',
   shareTitle: 'Wanessa | Oficiální odkazy',
@@ -761,6 +790,10 @@ const cs: Dict = {
 
 const el: Dict = {
   ...en,
+  socialLinksLabel: 'Τα κοινωνικά μου δίκτυα',
+  socialLinksNav: 'Τα κοινωνικά μου δίκτυα',
+  xProfileLabel: 'Wanessa | X',
+  instagramProfileLabel: 'Wanessa | Instagram',
   retryPhoto: 'Νέα προσπάθεια φόρτωσης της φωτογραφίας',
   linksOffline: 'Δεν υπάρχει σύνδεση. Έλεγξε τη σύνδεσή σου στο διαδίκτυο και δοκίμασε ξανά.',
   shareTitle: 'Wanessa | Επίσημοι σύνδεσμοι',
@@ -777,6 +810,10 @@ const el: Dict = {
 
 const ro: Dict = {
   ...en,
+  socialLinksLabel: 'Rețelele mele sociale',
+  socialLinksNav: 'Rețelele mele sociale',
+  xProfileLabel: 'Wanessa | X',
+  instagramProfileLabel: 'Wanessa | Instagram',
   retryPhoto: 'Încearcă să încarci din nou fotografia',
   linksOffline: 'Ești offline. Verifică conexiunea la internet și încearcă din nou.',
   shareTitle: 'Wanessa | Linkuri oficiale',
@@ -793,6 +830,10 @@ const ro: Dict = {
 
 const hu: Dict = {
   ...en,
+  socialLinksLabel: 'Közösségi oldalaim',
+  socialLinksNav: 'Közösségi oldalaim',
+  xProfileLabel: 'Wanessa | X',
+  instagramProfileLabel: 'Wanessa | Instagram',
   retryPhoto: 'Fotó újbóli betöltése',
   linksOffline: 'Nincs kapcsolat. Ellenőrizd az internetkapcsolatodat, és próbáld újra.',
   shareTitle: 'Wanessa | Hivatalos linkek',

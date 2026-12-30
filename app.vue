@@ -100,8 +100,8 @@
             @click="onCardClick('Telegram Bot', vipBotUrl, 'telegram')" title-text="Telegram VIP" :subtitle="menuCopy[1]" />
           <OfferLink brand="public" :href="publicChannelHref" target="_blank" rel="noopener noreferrer"
             @click="onCardClick('Canal Público', publicChannelHref)" :title-text="menuCopy[2]" :subtitle="publicPreviewButtonLabel" />
-          <OfferLink brand="whatsapp" :href="flowConversationUrl" target="_blank" rel="noopener noreferrer"
-            @click="onCardClick('WhatsApp', flowConversationUrl)" title-text="WhatsApp" :subtitle="menuCopy[3]" />
+          <OfferLink v-if="isBrazilianPortugueseBrowser" brand="whatsapp" :href="flowConversationUrl" target="_blank" rel="noopener noreferrer"
+            @click="onCardClick('WhatsApp', flowConversationUrl)" title-text="WhatsApp" :subtitle="t('privateChatSubtitle')" />
         </section>
         <div v-if="isBrazilianPortugueseBrowser" class="links-gift-wrap">
           <button type="button" class="links-gift-button" @click="onLinksGiftMimo">
@@ -185,7 +185,7 @@
             </a>
           </div>
         </section>
-        <footer v-if="isBrazilianPortugueseBrowser" class="bio-block wanessa-socials">
+        <footer class="bio-block wanessa-socials">
           <p class="social-links-label">{{ t('socialLinksLabel') }}</p>
           <nav class="social-links" :aria-label="t('socialLinksNav')">
             <a class="x-profile-link" href="https://x.com/wanessabsx" target="_blank" rel="noopener noreferrer" :aria-label="t('xProfileLabel')">
@@ -1893,14 +1893,14 @@ const isBrazilianPortugueseBrowser = useState('links-is-pt-br-browser', () => {
 const isPt = computed(() => isBrazilianPortugueseBrowser.value)
 const menuCopy = computed(() => {
   const copy: Partial<Record<Locale, string[]>> = {
-    pt: ['Meu perfil exclusivo', 'Acesse o canal de assinantes', 'Telegram público', 'Converse comigo no privado'],
-    en: ['My exclusive profile', 'Open the subscriber channel', 'Public Telegram', 'Chat with me privately'],
-    es: ['Mi perfil exclusivo', 'Canal de suscriptores', 'Telegram público', 'Habla conmigo en privado'],
-    fr: ['Mon profil exclusif', 'Canal des abonnés', 'Telegram public', 'Discutons en privé'],
-    de: ['Mein exklusives Profil', 'Zum Abo-Kanal', 'Telegram öffentlich', 'Privat mit mir chatten'],
-    it: ['Il mio profilo esclusivo', 'Canale abbonati', 'Telegram pubblico', 'Scrivimi in privato'],
+    pt: ['Meu perfil exclusivo', 'Acesse o canal de assinantes', 'Telegram público'],
+    en: ['My exclusive profile', 'Open the subscriber channel', 'Public Telegram'],
+    es: ['Mi perfil exclusivo', 'Canal de suscriptores', 'Telegram público'],
+    fr: ['Mon profil exclusif', 'Canal des abonnés', 'Telegram public'],
+    de: ['Mein exklusives Profil', 'Zum Abo-Kanal', 'Telegram öffentlich'],
+    it: ['Il mio profilo esclusivo', 'Canale abbonati', 'Telegram pubblico'],
   }
-  return copy[locale.value] ?? [t('privEnter'), t('vipEnter'), t('pubTitle'), 'Private chat']
+  return copy[locale.value] ?? [t('privEnter'), t('vipEnter'), t('pubTitle')]
 })
 function t(key: string) { return tr(locale.value, key) }
 /** Tradução com placeholders {price}, {name}, etc. */
