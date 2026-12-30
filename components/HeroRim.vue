@@ -80,6 +80,14 @@ const exterior = 'M10 12H380V382H10Z ' + outline.replace('M97', 'L95 227 L97').r
     height: clamp(42px, calc(45cqh - 17cqw), 28cqw);
   }
 }
+@container (min-aspect-ratio: 2/1) {
+  .marquee {
+    left: 2%;
+    width: 32%;
+    height: auto;
+    transform: none;
+  }
+}
 .glimmer {
   transform-box: fill-box;
   transform-origin: center;
@@ -99,6 +107,8 @@ const exterior = 'M10 12H380V382H10Z ' + outline.replace('M97', 'L95 227 L97').r
 }
 .rim {
   position: absolute;
+  left: 0;
+  top: 0;
   width: 100%;
   height: 100%;
   opacity: var(--rim-intensity, .72);

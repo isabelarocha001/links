@@ -42,3 +42,15 @@ test('Wanessa signature remains decorative and inside the photo', () => {
   assert.equal(attr(title, 'aria-hidden'), 'true')
   assert.equal(find(title, node => node.tag === 'text').children[0].content, 'Wanessa')
 })
+
+test('desktop rim starts at the photo origin', () => {
+  const css = component('../components/HeroRim.vue').styles.map(style => style.content).join('\n')
+  const base = css.match(/\.rim\s*\{([^}]*)\}/)?.[1]
+  assert.match(base, /\bleft:\s*0(?:px)?\s*;/)
+  assert.match(base, /\btop:\s*0(?:px)?\s*;/)
+})
+
+test('short landscape hero keeps the signature clear of the face', () => {
+  const css = component('../components/HeroRim.vue').styles[0].content
+  assert.match(css, /@container\s*\(min-aspect-ratio:\s*2\/1\)\s*\{\s*\.marquee\s*\{[^}]*left:\s*2%/)
+})
