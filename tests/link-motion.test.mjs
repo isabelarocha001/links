@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { mountLinkMotion } from '../utils/link-motion.mjs'
 
 // Exercise the gesture guard even when all motion is disabled.
-function menu(t) {
+function menu(t, reduced = true) {
+  let render
   class Box extends EventTarget {
     style = { setProperty() {}, removeProperty() {} }
     getBoundingClientRect() {
@@ -13,13 +14,16 @@ function menu(t) {
   const card = new Box()
   card.closest = selector => selector === '.offer-link' ? card : null
   card.querySelector = () => null
+  const background = new Box()
   const root = new Box()
+  root.closest = () => ({ querySelector: () => background })
+  Object.assign(card, { offsetLeft: 0, offsetTop: 0, offsetWidth: 320, offsetHeight: 80 })
   root.querySelectorAll = selector => selector === '.offer-link' ? [card] : []
   root.contains = node => node === card
-  const media = Object.assign(new EventTarget(), { matches: true })
+  const media = Object.assign(new EventTarget(), { matches: reduced })
   const window = Object.assign(new EventTarget(), { matchMedia: () => media })
   const document = Object.assign(new EventTarget(), { hidden: false, visibilityState: 'visible' })
-  const mocks = { window, document, Element: Box, requestAnimationFrame: () => 1, cancelAnimationFrame() {} }
+  const mocks = { window, document, Element: Box, requestAnimationFrame: fn => { render = fn; return 1 }, cancelAnimationFrame() {} }
   for (const [key, value] of Object.entries(mocks)) {
     const saved = Object.getOwnPropertyDescriptor(globalThis, key)
     Object.defineProperty(globalThis, key, { configurable: true, value })
@@ -40,7 +44,7 @@ function menu(t) {
     assert.equal(send('pointermove', 52), true, 'native scrolling must stay available')
     send('pointerup', 52)
   }
-  return { send, drag, cleanup }
+  return { send, drag, cleanup, background, tick: () => render(16) }
 }
 
 test('a touch drag cancels the synthetic click and leaves scrolling and the next tap intact', t => {
@@ -72,5 +76,17 @@ test('native scrolling can cancel a touch without triggering a link', t => {
   send('pointerdown')
   send('pointerup')
   assert.equal(send('click'), true)
+  cleanup()
+})
+
+test('touch moves background waves and releases them after a drag', t => {
+  const { send, background, tick, cleanup } = menu(t, false)
+  send('pointerdown')
+  tick()
+  assert.notEqual(background.style.translate, '0px 0px')
+  send('pointermove', 52)
+  send('pointerup', 52)
+  tick()
+  assert.equal(background.style.translate, '0px 0px')
   cleanup()
 })

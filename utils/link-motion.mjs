@@ -65,9 +65,9 @@ export function mountLinkMotion(root) {
         ? 'perspective(980px) translate3d('+nx*5*magnet+'px,'+ny*3*magnet+'px,0) rotateX('+(-ny*6)+'deg) rotateY('+nx*3.25+'deg) scale('+(1-.03*press)+')'
         : ''
     }
-    if (background && bounds.width) {
-      const x = mouse ? clamp((point.x - bounds.left)/bounds.width-.5,-1,1) : 0
-      const y = mouse ? clamp((point.y - bounds.top)/bounds.height-.5,-1,1) : 0
+    if (background && bounds.width && bounds.height) {
+      const x = point ? clamp((point.x - bounds.left)/bounds.width-.5,-1,1) : 0
+      const y = point ? clamp((point.y - bounds.top)/bounds.height-.5,-1,1) : 0
       background.style.translate = (x*20)+'px '+(y*12)+'px'
     }
     if (!frame) last = 0

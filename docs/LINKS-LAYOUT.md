@@ -91,3 +91,6 @@ Base 875c457. Em app.vue o rodapé inteiro dependia de pt-BR e o WhatsApp era un
 
 ### 2026-12-30 — Crédito no rodapé
 Commit anterior 6833896 publicado no GitHub, Vercel informou Account is blocked. app.vue mantém o nome e inclui © e ano UTC em todos os idiomas. tests/home-locales.test.mjs reproduziu a ausência e passou após ajuste. Build e 29 testes aprovados. Chrome local 390x844 em português do Brasil e espanhol exibiu © 2026 Wanessa. Sem mudança no Mimo ou nas regras de idioma.
+
+### 2026-12-30 — Ondas no celular
+Base 1c1255e, publicação anterior bloqueada na Vercel. O CSS das ondas era exclusivo de desktop e o cálculo de deslocamento só considerava mouse. assets/css/link-motion.css compartilha as ondas e ajusta o espaçamento no celular. utils/link-motion.mjs usa os eventos existentes dos cartões, respeitando movimento reduzido. tests/links-scroll.test.mjs e tests/link-motion.test.mjs reproduziram as falhas antes das correções. Build e 31 testes aprovados. Chrome emulado 390x844 com arraste sintético sobre cartão, deslocamento de -7,95/-5,31 px e retorno a zero. Rolagem de 168 px sem alteração na altura da foto nem excesso horizontal. Sem teste físico. Verificar publicação automática após o push.

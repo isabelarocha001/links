@@ -161,6 +161,39 @@
   .wanessa-socials .x-profile-link:active { transform:scale(.97); }
 }
 
+.page:has(#links-main-cards) > .bg-glow{
+  /* Keep parallax outside document flow so hover cannot toggle scrollbars. */
+  position:fixed;inset:0;width:100%;height:100%;transform:none;overflow:hidden;
+  background:radial-gradient(ellipse 58% 45% at 33% 85%,#234af73b,transparent);
+}
+.page:has(#links-main-cards) > .bg-glow::before,
+.page:has(#links-main-cards) > .bg-glow::after{
+  content:"";position:absolute;pointer-events:none;
+  width:108vw;height:100%;border-radius:50%;
+  background:repeating-radial-gradient(closest-side, transparent 0 calc(100% - 1px),currentColor 100%);
+  background:repeating-radial-gradient(closest-side,transparent 0 2.25%,currentColor 2.36%,transparent 2.47%);
+  mask-image:radial-gradient(closest-side,transparent 22%,#000 72%,transparent 100%);
+}
+.page:has(#links-main-cards) > .bg-glow::before{
+  left:-66%;top:-50%;color:#aa95ff59;transform:rotate(32deg)
+}
+.page:has(#links-main-cards) > .bg-glow::after{
+  right:-63%;bottom:-50%;color:#60c5f555;transform:rotate(29deg)
+}
+
+@media (max-width:850px), (max-height:540px) {
+  .page:has(#links-main-cards) > .bg-glow::before,
+  .page:has(#links-main-cards) > .bg-glow::after {
+    width:168vw;
+    background:repeating-radial-gradient(closest-side,transparent 0 3.65%,currentColor 3.85%,transparent 4.05%);
+  }
+  .page:has(#links-main-cards) > .bg-glow::before { left:-115%;top:-24% }
+  .page:has(#links-main-cards) > .bg-glow::after { right:-108%;bottom:-28% }
+  @media (prefers-reduced-motion:no-preference) {
+    .page:has(#links-main-cards) > .bg-glow { transition:translate .25s ease-out }
+  }
+}
+
 @media (min-width: 851px) and (min-height: 541px) {
   .page:not(.page--chat-landing):has(#links-main-cards) {
     background:
@@ -169,25 +202,6 @@
       radial-gradient(ellipse 34% 48% at 86% 24%, #5826795c, transparent),
       #080b17;
     isolation:isolate;
-  }
-  .page:has(#links-main-cards) > .bg-glow{
-    /* Keep parallax outside document flow so hover cannot toggle scrollbars. */
-    position:fixed;inset:0;width:100%;height:100%;transform:none;overflow:hidden;
-    background:radial-gradient(ellipse 58% 45% at 33% 85%,#234af73b,transparent);
-  }
-  .page:has(#links-main-cards) > .bg-glow::before,
-  .page:has(#links-main-cards) > .bg-glow::after{
-    content:"";position:absolute;pointer-events:none;
-    width:108vw;height:100%;border-radius:50%;
-    background:repeating-radial-gradient(closest-side, transparent 0 calc(100% - 1px),currentColor 100%);
-    background:repeating-radial-gradient(closest-side,transparent 0 2.25%,currentColor 2.36%,transparent 2.47%);
-    mask-image:radial-gradient(closest-side,transparent 22%,#000 72%,transparent 100%);
-  }
-  .page:has(#links-main-cards) > .bg-glow::before{
-    left:-66%;top:-50%;color:#aa95ff59;transform:rotate(32deg)
-  }
-  .page:has(#links-main-cards) > .bg-glow::after{
-    right:-63%;bottom:-50%;color:#60c5f555;transform:rotate(29deg)
   }
   .page:not(.page--chat-landing) > .container:has(#links-main-cards) {
     display:grid;width:90%;max-width:1410px;
