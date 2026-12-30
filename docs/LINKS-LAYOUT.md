@@ -88,3 +88,6 @@ Produção confirmada em 30/12/2026. GitHub 875c4570b0a3b86b54ad5ca451671ea76850
 
 ### 2026-12-30 — Visibilidade por idioma na página de links
 Base 875c457. Em app.vue o rodapé inteiro dependia de pt-BR e o WhatsApp era universal. Agora o nome e Instagram/X aparecem em todos os idiomas, enquanto WhatsApp e Enviar mimo exigem pt-BR como idioma principal. Sem mudança nos canais do Telegram, checkout ou Pix. utils/i18n.ts completa os títulos das redes. tests/home-locales.test.mjs falhou em 4 casos antes e passou após ajuste. Build e 28 testes aprovados. Chrome local 390x844 com os 16 idiomas mais pt-PT, três cartões internacionais e quatro no Brasil, sem excesso horizontal. Espanhol conferido também em desktop. Simulação de idiomas pelo cabeçalho e navegador. Sem aparelho físico. Aguardar confirmação de produção.
+
+### 2026-12-30 — Crédito no rodapé
+Commit anterior 6833896 publicado no GitHub, Vercel informou Account is blocked. app.vue mantém o nome e inclui © e ano UTC em todos os idiomas. tests/home-locales.test.mjs reproduziu a ausência e passou após ajuste. Build e 29 testes aprovados. Chrome local 390x844 em português do Brasil e espanhol exibiu © 2026 Wanessa. Sem mudança no Mimo ou nas regras de idioma.

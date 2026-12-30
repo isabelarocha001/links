@@ -199,7 +199,7 @@
               </svg>
             </a>
           </nav>
-          <p class="bio-copy">Wanessa</p>
+          <p class="bio-copy">© {{ new Date().getUTCFullYear() }} Wanessa</p>
         </footer>
       </template>
     </main>

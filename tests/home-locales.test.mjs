@@ -51,3 +51,8 @@ test('all supported languages have a social heading', async () => {
     if (locale !== 'en') assert.notEqual(label, t('en', 'socialLinksLabel'), locale)
   }
 })
+
+test('footer includes the copyright symbol and current year with the creator name', () => {
+  const footer = pathToClass(descriptor.template.ast, 'bio-copy').at(-1)
+  assert.match(footer.loc.source, /© {{ new Date\(\)\.getUTCFullYear\(\) }} Wanessa/)
+})
