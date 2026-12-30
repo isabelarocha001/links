@@ -77,7 +77,7 @@
 }
 @media (max-width:700px) {
   #links-main-cards {
-    --room: calc(100dvh - clamp(120px, 100dvh - 367px, 430px) - 96px - var(--gift-room, 0px) - max(0px, env(safe-area-inset-top, 0px) - 12px) - env(safe-area-inset-bottom, 0px));
+    --room: calc(100svh - clamp(120px, 100svh - 367px, 430px) - 96px - var(--gift-room, 0px) - max(0px, env(safe-area-inset-top, 0px) - 12px) - env(safe-area-inset-bottom, 0px));
     --space: clamp(6px, calc((var(--room) - 236px) / 5), 11px);
     --card-h: clamp(52px, calc((var(--room) - 3 * var(--space)) / 4), 86px);
     --icon: clamp(38px, calc(var(--card-h) - 18px), 50px);
@@ -103,7 +103,7 @@
 }
 @media (max-width:700px) and (max-height:430px) {
   #links-main-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  #links-main-cards .offer-link{grid-template-columns:32px minmax(0,1fr);padding:4px;gap:6px;min-height:clamp(52px,calc((100dvh - 194px) / 2),76px)}
+  #links-main-cards .offer-link{grid-template-columns:32px minmax(0,1fr);padding:4px;gap:6px;min-height:clamp(52px,calc((100svh - 194px) / 2),76px)}
   #links-main-cards .mark svg{width:23px}
   #links-main-cards .offer-link .go{display:none}
   #links-main-cards .copyx strong{font-size:14px}
@@ -113,12 +113,12 @@
  .page .container:has(> .links-gift-wrap){max-width:100%}
  .page .container:has(> .links-gift-wrap) > .hero{max-width:420px}
  .container:has(> .links-gift-wrap) #links-main-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:5px}
- .container:has(> .links-gift-wrap) #links-main-cards .offer-link{grid-template-columns:32px minmax(0,1fr);padding:2px 5px;gap:5px;min-height:clamp(44px,calc((100dvh - 235px)/2),70px)}
+ .container:has(> .links-gift-wrap) #links-main-cards .offer-link{grid-template-columns:32px minmax(0,1fr);padding:2px 5px;gap:5px;min-height:clamp(44px,calc((100svh - 235px)/2),70px)}
  .container:has(> .links-gift-wrap) #links-main-cards .go{display:none}
 }
 @media (min-width:701px) and (max-width:1000px) and (max-height:540px) and (orientation:landscape) {
   .container:has(> .links-gift-wrap) #links-main-cards{margin-bottom:6px}
-  .container:has(> .links-gift-wrap) #links-main-cards .offer-link{min-height:clamp(48px,calc((100dvh - 144px)/4),82px)}
+  .container:has(> .links-gift-wrap) #links-main-cards .offer-link{min-height:clamp(48px,calc((100svh - 144px)/4),82px)}
   .page:not(.page--chat-landing) > .container:has(#links-main-cards){
     display:grid;grid-template-columns:420px minmax(0,1fr);grid-template-rows:auto auto 1fr;
     column-gap:10px;max-width:100%;align-items:start;align-content:start
@@ -127,7 +127,7 @@
   .page .container:has(#links-main-cards) > :not(.hero){grid-column:2}
   .page:has(#links-main-cards) .platforms-heading{margin-bottom:6px}
   #links-main-cards{gap:6px}
-  #links-main-cards .offer-link{grid-template-columns:36px minmax(0,1fr) 26px;gap:8px;padding:4px 8px;min-height:clamp(52px,calc((100dvh - 100px)/4),82px)}
+  #links-main-cards .offer-link{grid-template-columns:36px minmax(0,1fr) 26px;gap:8px;padding:4px 8px;min-height:clamp(52px,calc((100svh - 100px)/4),82px)}
   #links-main-cards .mark svg{width:25px;height:25px}
   #links-main-cards .copyx{gap:1px}
   #links-main-cards .copyx strong{font-size:16px}

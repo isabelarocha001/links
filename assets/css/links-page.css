@@ -3667,7 +3667,7 @@ html, body {
   .page:not(.page--chat-landing) > .container { justify-content: flex-start; }
   .hero { margin-bottom: 2px; }
   .photo-stage { max-width: none; margin-bottom: 12px; }
-  .photo-frame { height: clamp(120px, calc(100dvh - 367px), 430px); aspect-ratio: auto; }
+  .photo-frame { height: clamp(120px, calc(100svh - 367px), 430px); aspect-ratio: auto; }
   .hero-photo { object-fit: cover; object-position: center 45%; }
   .platforms-heading { margin-bottom: 12px; }
   .page--intl-cards-centered > .container { max-width: 420px; }
