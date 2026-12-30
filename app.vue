@@ -74,6 +74,7 @@
               <button v-else type="button" class="links-photo-retry" @click="retryHero">{{ t('retryPhoto') }}</button>
               <div class="photo-shine" aria-hidden="true"></div>
               <div class="photo-vignette" aria-hidden="true"></div>
+              <HeroRim v-if="route.path === '/' && heroImageLoaded && !heroFailed" />
             </div>
             <!-- CTA principal: WhatsApp — só se link WhatsApp estiver ativo no admin -->
             <button v-if="false && whatsappLinkEnabled" type="button" class="hero-wa-btn" @click="iqStart()">
@@ -1325,6 +1326,7 @@ const isIsolatedRoute = computed(() => {
 })
 import '~/assets/css/links-page.css'
 import '~/assets/css/link-motion.css'
+import { mountLinkAudio } from '~/utils/link-audio.mjs'
 import { mountLinkMotion } from '~/utils/link-motion.mjs'
 import { bindMimoViewport } from '~/utils/mimo-viewport.mjs'
 import { MIMO_MINIMUM_LABEL, mimoAmountError, parseMimoAmount, mimoCheckoutError } from '~/utils/mimo-amount.mjs'
@@ -1831,8 +1833,19 @@ function iqGoWhatsApp() {
 }
 
 const linksMenu = ref<HTMLElement | null>(null)
+const [soundtrack] = Object.values(import.meta.glob<string>('./assets/links-background.mp3', {
+  eager: true, query: '?url', import: 'default',
+}))
 watch(linksMenu, (root, _, onCleanup) => {
-  if (root) onCleanup(mountLinkMotion(root))
+  if (!root) return
+  const stopMotion = mountLinkMotion(root)
+  const stopAudio = soundtrack && route.path === '/' ? mountLinkAudio(new Audio(soundtrack), document, (level: number) => {
+    heroPhoto.value?.closest<HTMLElement>('.photo-frame')?.style.setProperty('--rim-intensity', String(.49 + .49 * level))
+  }) : null
+  onCleanup(() => {
+    stopMotion()
+    stopAudio?.()
+  })
 }, { flush: 'post' })
 const flowConversationUrl = 'https://flowtelegram.vercel.app/wanessa'
 const vipBotUrl = 'https://t.me/wanessavipxbot?start=pagina'

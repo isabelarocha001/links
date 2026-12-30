@@ -49,3 +49,22 @@ Removidos o bloqueio do clique, os diálogos de PrivSex e Telegram VIP e respect
 ## 2026-12-30 — Ícones sociais
 
 A prévia dos ícones ficou fora do commit a40daa9. Em produção, o Chrome confirmou ícones de 36 px sem gradiente. A correção em app.vue e assets/css/link-motion.css restaura a prévia apenas na página de links, em celular e desktop. No Chrome, comparar tamanho e gradiente com a prévia nas duas larguras e conferir alinhamento e foco pelo teclado. O teste tests/social-links.browser.js falhou antes e passou em 375×667 e 1366×768 com botões de 46 px, fundos distintos e rótulos acessíveis. Build e 11 testes Node passaram. Publicação pendente de confirmação na Vercel.
+
+## 2026-12-30 — Cabeçalho do Mimo e teclado
+
+Ao cruzar 480 px de altura disponível, a foto e o nome mudavam de posição de uma vez. Em assets/css/links-page.css, o cabeçalho passa a acompanhar a altura visível da tela, sem animação de duração fixa. No Chrome móvel, abrir o Mimo, focar o valor e a mensagem e fechar o teclado. Variar a altura do contêiner entre 479 e 481 px nos dois sentidos e conferir a continuidade do movimento, a visibilidade dos campos e o acesso aos botões de fechar e enviar.
+
+Build mimo-fluid18 e 15 testes Node aprovados. Chrome local, 375×667, teste de 91 quadros com teclado simulado em tests/mimo-motion.browser.js reduziu o deslocamento horizontal máximo por passo de 127 para 3,47 px e manteve a distância do botão. Os seis casos de tests/mimo-viewport.browser.js passaram no build final, inclusive 160 px. Prévia temporária dos erros Pix no Chrome sem transação. Sem teste físico ou publicação.
+
+## 2026-12-30 — Áudio local na página de links
+
+O áudio local toca em repetição, sem controles visíveis. Se o navegador bloquear a reprodução automática, a página tenta iniciar o áudio na primeira interação. Nenhuma mídia privada foi incluída no commit. Validação pendente. Sem deploy.
+
+Build local links-mp3-19 e 16 testes passaram. app.vue e utils/link-audio.mjs usam áudio opcional ignorado pelo Git. Conector não acessou a aba original, reprodução nela não confirmada. Sem deploy.
+
+### 2026-12-30 — Iluminação da capa
+Integração local na home em app.vue e components/HeroRim.vue. Assinatura prateada, brilho externo e recorte SVG para a foto quadrada atual, com ajuste ao object-fit e redução de movimento. Outra pose exige recalibrar o traçado. utils/link-audio.mjs usa graves quando disponíveis e mantém o áudio opcional fora do Git.
+Validação em tests/hero-rim.test.mjs e tests/link-audio.test.mjs. Base 16 testes, falhas iniciais por ausência de componente, assinatura e leitura de graves. Final 20/20 e build aprovado. Chrome 390x844, conferir a assinatura acima do cabelo e quatro links visíveis. Antes da assinatura, pulso variou após gesto. A API de tracking rejeitou a origem local na porta 4387 (403), sem mudança nas permissões. Sem teste físico ou deploy.
+
+### 2026-12-30 — Publicação conjunta da capa e do Mimo
+Base GitHub e produção 748ca0b. Recorte de publicação sem UTMs e sem mídia privada. A capa tem movimento ambiente sem o MP3. Build completo e 16 testes aprovados nesta seleção. A primeira tentativa de build foi interrompida pelo tratamento de stderr no PowerShell, repetida com sucesso. No Chrome 390×844, tests/mimo-motion.browser.js simulou 91 alturas com dx máximo 3,47 px, dy 4 px e variação da distância inferior 0 px. Conferir a versão no endpoint de versão e o modal em produção após o push. Sem teste em aparelho físico.

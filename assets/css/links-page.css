@@ -2892,23 +2892,50 @@ html, body {
   .mimo-gift-msg { min-height: 48px !important; max-height: 72px !important; }
 }
 .mimo-gift-card > .mimo-gift-avatar,.mimo-gift-card > .mimo-gift-name {flex:none}
-@container mimo (max-height: 480px) {
-  .mimo-gift-card { padding-top: 60px !important; }
-  .mimo-gift-card > .mimo-gift-avatar {
-    position:absolute;top:8px;left:14px;box-sizing:border-box;
-    width:44px !important;height:44px !important;margin:0 !important;border-width:2px;
+/* Follow the visible overlay, including intermediate keyboard frames.
+   Move the avatar sideways before the title rises into the same row. */
+@supports (height: 1cqh) {
+  .mimo-gift-card {
+    --compact: clamp(0px, 25cqh - 35px, 22px);
+    --expand: clamp(0px, 50cqh - 170px, 48px);
+    --portrait: clamp(0px, 20cqh - 108px, 16px);
+    --avatar: calc(32px + min(12px, var(--compact)) + var(--expand) / 4 + var(--portrait));
+    --header: calc(38px + var(--compact) + var(--expand) + var(--portrait));
+    padding-top: var(--header) !important;
+    padding-bottom: clamp(4px, 10cqh - 10px, 14px) !important;
   }
-  .mimo-gift-card > .mimo-gift-name { position:absolute;top:0;left:64px;right:64px;line-height:60px;margin:0 !important; }
-  .mimo-gift-card .mimo-gift-x { top:14px;right:10px; }
-}
-@container mimo (max-height: 210px) {
-  .mimo-gift-card { padding:38px 10px 4px !important; }
-  .mimo-gift-card > .mimo-gift-avatar {width:32px !important;height:32px !important;top:3px;left:10px}
-  .mimo-gift-card > .mimo-gift-name {line-height:38px}
-  .mimo-gift-card .mimo-gift-x { top:3px;right:10px; }
-  .mimo-gift-card .mimo-gift-footer { padding:4px 0 0; }
-  .mimo-gift-card .mimo-gift-msg { height:48px; min-height:48px !important; }
-  .mimo-gift-card .mimo-gift-amount-wrap { padding-block:8px; }
+  .mimo-gift-card > .mimo-gift-avatar {
+    position:absolute;
+    width:var(--avatar) !important;
+    height:var(--avatar) !important;
+    box-sizing:border-box;
+    margin:0 !important;
+    top:calc(3px + var(--compact) / 4 + var(--expand) / 6);
+    left:clamp(14px, 100cqh - 410px, 50% - var(--avatar) / 2);
+  }
+  /* Ease the avatar at both ends without delaying the native viewport. */
+  @supports (left: calc(1px * tan(atan2(1px, 1px)))) {
+    .mimo-gift-card > .mimo-gift-avatar {
+      --travel: tan(atan2(clamp(0px, 100cqh - 380px, 220px), 220px));
+      --progress: calc(var(--travel) * var(--travel) * (3 - 2 * var(--travel)));
+      left: calc(14px + (50% - var(--avatar) / 2 - 14px) * var(--progress));
+    }
+  }
+  .mimo-gift-card > .mimo-gift-name {
+    position:absolute;
+    left:54px;
+    right:54px;
+    top:calc(var(--header) - 30px - var(--compact) / 2 + var(--expand) / 5);
+    line-height:22px;
+    margin:0 !important;
+  }
+  .mimo-gift-card .mimo-gift-x { top:calc(3px + var(--compact) / 2); right:10px; }
+  .mimo-gift-card .mimo-gift-footer { padding-top:clamp(4px, 10cqh - 10px, 10px); }
+  .mimo-gift-card .mimo-gift-msg {
+    min-height:48px !important;
+    max-height:clamp(48px, 50cqh - 22px, 90px) !important;
+  }
+  .mimo-gift-card .mimo-gift-amount-wrap { padding-block:clamp(8px, 10cqh - 6px, 12px); }
 }
 .mimo-gift-amount { min-width: 0; }
 .mimo-gift-msg { font-size: max(16px, 1rem); }
