@@ -63,7 +63,15 @@
         <header class="hero">
           <div class="photo-stage">
             <div class="photo-frame" :class="{ 'photo-frame--loading': !heroImageLoaded }" :aria-busy="!heroImageLoaded">
-              <img ref="heroPhoto" src="/home-hero-wanessa.png" class="hero-photo is-active" alt="" decoding="async" fetchpriority="high" draggable="false" @load="heroImageLoaded = true" @error="heroImageLoaded = true" />
+              <picture v-if="!heroFailed">
+                <source v-if="!heroUseOriginal" type="image/webp"
+                  srcset="/wanessa-480.webp 480w, /wanessa-840.webp 840w, /wanessa-1254.webp 1254w"
+                  sizes="(min-width: 851px) and (min-height: 541px) min(42vw, 650px), min(100vw, 420px)" />
+                <img ref="heroPhoto" src="/home-hero-wanessa.png" class="hero-photo is-active" alt=""
+                  decoding="async" fetchpriority="high" draggable="false"
+                  @load="heroImageLoaded = true" @error="heroFailed = true; heroImageLoaded = true" />
+              </picture>
+              <button v-else type="button" class="links-photo-retry" @click="retryHero">{{ t('retryPhoto') }}</button>
               <div class="photo-shine" aria-hidden="true"></div>
               <div class="photo-vignette" aria-hidden="true"></div>
             </div>
@@ -83,55 +91,16 @@
         <section class="platforms-heading" :aria-label="t('platformsHeading')">
           <h1>{{ t('platformsHeading') }}</h1>
         </section>
-        <section v-if="configReady" id="links-main-cards" class="main-cards" :class="{ 'main-cards--single': !privsexLinkEnabled, 'main-cards--offers': !isBrazilianPortugueseBrowser }">
-          <div class="card-col" v-if="privsexLinkEnabled">
-            <a class="lux-card lux-card--row lux-card--privsex" :href="privsexUrl" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" :aria-expanded="activePlatformInfo === 'privsex'" @click="onPlatformCardClick($event, 'privsex')">
-              <span class="card-icon card-icon--thumb privsex-shirt-logo" aria-hidden="true">
-                <svg viewBox="0 0 96 52" role="presentation">
-                  <path d="M35 16 29 7l11 5 8-9 8 9 11-5-6 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M31 17h34l-3 7H34z" fill="currentColor" />
-                  <text x="48" y="43" text-anchor="middle">PrivSex</text>
-                </svg>
-              </span>
-              <h2 class="card-title">{{ isPt ? 'PrivSex' : t('privTitle') }}</h2>
-              <span class="card-row-action" aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <!-- WhatsApp ocupa a esquerda somente se o link PrivSex não existir -->
-          <div class="card-col" v-if="false && isPt">
-            <button type="button" class="lux-card lux-card--left iq-main-card" @click="iqStart">
-              <div class="card-top">
-                <span class="card-icon iq-wa-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="#25D366" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                </span>
-                <span class="card-badge badge-wa">Chat</span>
-              </div>
-              <h2 class="card-title">WhatsApp</h2>
-              <p class="card-desc">Conversar comigo no chat</p>
-            </button>
-            <button type="button" class="card-enter card-enter--quest iq-main-enter" @click="iqStart"><span aria-hidden="true">✦</span> Conversar comigo <span aria-hidden="true">→</span></button>
-          </div>
-          <div class="card-col">
-            <a class="lux-card lux-card--row lux-card--telegram" :href="vipBotHref" aria-haspopup="dialog" :aria-expanded="activePlatformInfo === 'telegram'" @click="onPlatformCardClick($event, 'telegram')">
-              <span class="card-icon card-icon--thumb" aria-hidden="true"><img v-if="logoTg" :src="logoTg" alt="" class="logo-img" width="28" height="28" /><template v-else>⭐</template></span>
-              <h2 class="card-title">{{ t('vipTitle') }}</h2>
-              <span class="card-row-action" aria-hidden="true">↗</span>
-            </a>
-            <a
-              class="public-preview-cta"
-              :href="publicChannelHref"
-              target="_blank"
-              rel="noopener noreferrer"
-              @click="onCardClick('Canal Público', publicChannelHref)"
-            >
-              <span class="public-preview-cta__icon" aria-hidden="true"><img :src="logoTg" alt="" width="24" height="24" /></span>
-              <span class="public-preview-cta__copy">
-                <strong>{{ publicPreviewButtonLabel }}</strong>
-                <small>{{ publicPreviewButtonHint }}</small>
-              </span>
-              <span class="public-preview-cta__arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
+        <section v-if="configReady" id="links-main-cards" ref="linksMenu" class="main-cards" :class="{ 'main-cards--single': !privsexLinkEnabled, 'main-cards--offers': !isBrazilianPortugueseBrowser }">
+          <OfferLink v-if="privsexLinkEnabled" brand="privsex" :href="privsexUrl" target="_blank" rel="noopener noreferrer"
+            @click="onCardClick('PrivSex', privsexUrl, 'privsex')"
+            :title-text="t('privTitle')" :subtitle="menuCopy[0]" />
+          <OfferLink brand="vip" :href="vipBotHref"
+            @click="onCardClick('Telegram Bot', vipBotUrl, 'telegram')" title-text="Telegram VIP" :subtitle="menuCopy[1]" />
+          <OfferLink brand="public" :href="publicChannelHref" target="_blank" rel="noopener noreferrer"
+            @click="onCardClick('Canal Público', publicChannelHref)" :title-text="menuCopy[2]" :subtitle="publicPreviewButtonLabel" />
+          <OfferLink brand="whatsapp" :href="flowConversationUrl" target="_blank" rel="noopener noreferrer"
+            @click="onCardClick('WhatsApp', flowConversationUrl)" title-text="WhatsApp" :subtitle="menuCopy[3]" />
         </section>
         <div v-if="isBrazilianPortugueseBrowser" class="links-gift-wrap">
           <button type="button" class="links-gift-button" @click="onLinksGiftMimo">
@@ -874,18 +843,20 @@
 
       <!-- Unlock após bloqueio (programa/presencial) -->
       <!-- Mimo / presente (fluxo separado do bloqueio) -->
-      <div v-if="showMimoGiftModal" class="chat-plans-overlay mimo-gift-overlay" style="z-index:40060" @click.self="closeMimoGiftModal">
+      <div v-if="showMimoGiftModal" ref="mimoOverlay" class="chat-plans-overlay mimo-gift-overlay" style="z-index:40060" @click.self="closeMimoGiftModal">
         <div class="mimo-gift-card" @click.stop>
           <button type="button" class="chat-plans-x mimo-gift-x" :aria-label="t('close')" @click="closeMimoGiftModal">✕</button>
+          <img class="mimo-gift-avatar" :src="heroPhoto?.currentSrc || '/home-hero-wanessa.png'" alt="Wanessa" draggable="false" />
+          <p class="mimo-gift-name">Wanessa</p>
           <div class="mimo-gift-content">
-            <img class="mimo-gift-avatar" src="/home-hero-wanessa.png" alt="Wanessa" draggable="false" />
-            <p class="mimo-gift-name">Wanessa</p>
-            <label class="mimo-gift-label" for="mimo-gift-amount">Digite o valor do mimo pra Wanessa</label>
+            <label class="mimo-gift-label" for="mimo-gift-amount">Valor do mimo · mínimo {{ MIMO_MINIMUM_LABEL }}</label>
             <div class="mimo-gift-amount-wrap">
               <span class="mimo-gift-currency">R$</span>
               <input
                 id="mimo-gift-amount"
                 v-model="mimoGiftAmount"
+                @input="mimoGiftError = ''"
+                :disabled="mimoGiftLoading"
                 class="mimo-gift-amount"
                 type="text"
                 inputmode="decimal"
@@ -897,21 +868,22 @@
             <textarea
               id="mimo-gift-msg"
               v-model="mimoGiftMessage"
+              :disabled="mimoGiftLoading"
               class="mimo-gift-msg"
               rows="3"
               maxlength="300"
               placeholder="Escreva algo… ou deixe em branco"
             ></textarea>
-            <p v-if="mimoGiftError" class="mimo-gift-error">{{ mimoGiftError }}</p>
           </div>
           <div class="mimo-gift-footer">
+            <p v-if="mimoGiftError" class="mimo-gift-error" role="alert">{{ mimoGiftError }}</p>
             <button
               type="button"
               class="mimo-gift-send"
               :disabled="mimoGiftLoading"
               @click="sendMimoGift"
             >
-              {{ mimoGiftLoading ? (preferStripeCheckout() ? t('cuGeneratingCard') : t('cuGenerating')) : 'Enviar mimo' }}
+              {{ mimoGiftLoading ? t('cuGenerating') : 'Enviar mimo' }}
             </button>
           </div>
         </div>
@@ -1302,28 +1274,6 @@
       </div>
     </Teleport>
   <Teleport to="body">
-    <Transition name="platform-modal">
-      <div v-if="activePlatformInfo" class="platform-modal-backdrop" @click.self="closePlatformInfo" @keydown="trapPlatformModalFocus">
-        <section class="platform-modal" role="dialog" aria-modal="true" :aria-label="t('platformsHeading')">
-          <button ref="platformModalCloseButton" type="button" class="platform-modal__close" :aria-label="t('close')" @click="closePlatformInfo">×</button>
-          <article v-if="activePlatformInfo === 'privsex'" class="platform-modal__choice platform-modal__choice--privsex">
-            <span class="platform-modal__eyebrow">PRIVSEX</span>
-            <h2>{{ t('platformPrivsexTitle') }}</h2>
-            <p>{{ t('platformInfoPrivsex') }}</p>
-            <p class="platform-modal__disclosure">{{ t('platformInfoPrivsexPayment') }}</p>
-            <a class="platform-modal__primary" :href="privsexUrl" target="_blank" rel="noopener noreferrer" @pointerdown.passive="onCardClick('PrivSex', privsexUrl, 'privsex')" @click="closePlatformInfo">{{ t('platformAccessPrivsex') }}</a>
-          </article>
-          <article v-else class="platform-modal__choice platform-modal__choice--telegram">
-            <span class="platform-modal__eyebrow">TELEGRAM</span>
-            <h2>{{ t('platformTelegramTitle') }}</h2>
-            <p>{{ t('platformInfoTelegram') }}</p>
-            <a class="platform-modal__primary platform-modal__primary--telegram" :href="vipBotHref" @pointerdown.passive="onCardClick('Telegram Bot', vipBotUrl, 'telegram')" @click="closePlatformInfo">{{ t('platformAccessTelegram') }}</a>
-          </article>
-        </section>
-      </div>
-    </Transition>
-  </Teleport>
-  <Teleport to="body">
     <Transition name="site-toast">
       <div v-if="toastMessage" class="site-toast" :class="`site-toast--${toastKind}`" role="status" aria-live="polite">
         <span class="site-toast__icon" aria-hidden="true">{{ toastKind === 'error' ? '!' : '✓' }}</span>
@@ -1374,6 +1324,10 @@ const isIsolatedRoute = computed(() => {
   return p === '/telegram' || p === '/juliasales' || p === '/gestão' || p === '/gestao' || p === '/assinaturavip' || p === '/sofiabelluci'
 })
 import '~/assets/css/links-page.css'
+import '~/assets/css/link-motion.css'
+import { mountLinkMotion } from '~/utils/link-motion.mjs'
+import { bindMimoViewport } from '~/utils/mimo-viewport.mjs'
+import { MIMO_MINIMUM_LABEL, mimoAmountError, parseMimoAmount, mimoCheckoutError } from '~/utils/mimo-amount.mjs'
 
 // =============================================================================
 // URLS / CONSTANTES DE PRODUTO
@@ -1385,15 +1339,6 @@ const CLICK_DAY_PREFIX = 'wanessa_click_'
 const GATE_KEY = 'wanessa_gate_v1'
 
 const privsexUrl = 'https://privsex.com/wanessa'
-const activePlatformInfo = ref<'privsex' | 'telegram' | null>(null)
-const platformModalCloseButton = ref<HTMLButtonElement | null>(null)
-const platformModalTrigger = ref<HTMLAnchorElement | null>(null)
-watch(activePlatformInfo, (platform) => {
-  if (typeof document === 'undefined') return
-  document.documentElement.classList.toggle('platform-modal-open', Boolean(platform))
-  document.body.classList.toggle('platform-modal-open', Boolean(platform))
-})
-
 // =============================================================================
 // QUIZ ICP — qualificação antes do WhatsApp (sem pontuação visível)
 // Fluxo: Interesse → valor disponível hoje (R$49,90) → Momento → Intenção de compra
@@ -1885,6 +1830,11 @@ function iqGoWhatsApp() {
   }, 2600)
 }
 
+const linksMenu = ref<HTMLElement | null>(null)
+watch(linksMenu, (root, _, onCleanup) => {
+  if (root) onCleanup(mountLinkMotion(root))
+}, { flush: 'post' })
+const flowConversationUrl = 'https://flowtelegram.vercel.app/wanessa'
 const vipBotUrl = 'https://t.me/wanessavipxbot?start=pagina'
 const vipBotHref = ref(vipBotUrl)
 const publicChannelUrlBr = 'https://t.me/+yA5Y1pAWx5RlMWIx'
@@ -1898,14 +1848,6 @@ const publicPreviewButtonLabel = computed(() => ({
   de: 'Kostenlose Vorschauen ansehen',
   it: 'Guarda le anteprime gratis',
 }[locale.value] || t('pubEnter')))
-const publicPreviewButtonHint = computed(() => ({
-  pt: 'Canal público do Telegram · veja antes de assinar',
-  en: 'Public Telegram channel · preview before subscribing',
-  es: 'Canal público de Telegram · mira antes de suscribirte',
-  fr: 'Canal public Telegram · découvrez avant de vous abonner',
-  de: 'Öffentlicher Telegram-Kanal · vor dem Abo ansehen',
-  it: 'Canale Telegram pubblico · guarda prima di abbonarti',
-}[locale.value] || t('pubDesc')))
 const acceptedLanguages = import.meta.server
   ? (useRequestHeaders(['accept-language'])['accept-language'] || '').split(',').map((value) => value.trim().split(';')[0]).filter(Boolean)
   : undefined
@@ -1924,6 +1866,17 @@ const isBrazilianPortugueseBrowser = useState('links-is-pt-br-browser', () => {
   return browserUsesBrazilianPortuguese()
 })
 const isPt = computed(() => isBrazilianPortugueseBrowser.value)
+const menuCopy = computed(() => {
+  const copy: Partial<Record<Locale, string[]>> = {
+    pt: ['Meu perfil exclusivo', 'Acesse o canal de assinantes', 'Telegram público', 'Converse comigo no privado'],
+    en: ['My exclusive profile', 'Open the subscriber channel', 'Public Telegram', 'Chat with me privately'],
+    es: ['Mi perfil exclusivo', 'Canal de suscriptores', 'Telegram público', 'Habla conmigo en privado'],
+    fr: ['Mon profil exclusif', 'Canal des abonnés', 'Telegram public', 'Discutons en privé'],
+    de: ['Mein exklusives Profil', 'Zum Abo-Kanal', 'Telegram öffentlich', 'Privat mit mir chatten'],
+    it: ['Il mio profilo esclusivo', 'Canale abbonati', 'Telegram pubblico', 'Scrivimi in privato'],
+  }
+  return copy[locale.value] ?? [t('privEnter'), t('vipEnter'), t('pubTitle'), 'Private chat']
+})
 function t(key: string) { return tr(locale.value, key) }
 /** Tradução com placeholders {price}, {name}, etc. */
 function tf(key: string, vars: Record<string, string | number> = {}) {
@@ -1999,6 +1952,10 @@ const LEAD_BLOCK_KEY = 'wanessa_lead_block_v1'
 // --- Planos de desbloqueio (segunda chance / bloqueado) ---
 const SEGUNDA_CHANCE_PLAN = { key: 'chat_unlock_segunda_chance', title: 'Segunda chance', desc: 'mimo para desbloquear o chat', price: 29.9, priceLabel: '29,90' }
 const showMimoGiftModal = ref(false)
+const mimoOverlay = ref<HTMLElement | null>(null)
+watch(mimoOverlay, (overlay, _, onCleanup) => {
+  if (overlay) onCleanup(bindMimoViewport(overlay))
+}, { flush: 'post' })
 const mimoGiftAmount = ref('')
 const mimoGiftMessage = ref('')
 const mimoGiftError = ref('')
@@ -2874,50 +2831,15 @@ function closeMimoGiftModal() {
   mimoGiftError.value = ''
 }
 
-function parseMimoAmount(raw: string): number {
-  const s = String(raw || '').trim().replace(/R\$\s?/gi, '').replace(/\s/g, '')
-  if (!s) return 0
-  // 10,50 or 10.50 or 10
-  if (s.includes(',') && s.includes('.')) {
-    // 1.234,56
-    const n = Number(s.replace(/\./g, '').replace(',', '.'))
-    return Number.isFinite(n) ? n : 0
-  }
-  if (s.includes(',')) {
-    const n = Number(s.replace(',', '.'))
-    return Number.isFinite(n) ? n : 0
-  }
-  const n = Number(s)
-  return Number.isFinite(n) ? n : 0
-}
-
 async function sendMimoGift() {
   if (mimoGiftLoading.value) return
-  mimoGiftError.value = ''
   const amount = parseMimoAmount(mimoGiftAmount.value)
-  if (amount < 1) {
-    mimoGiftError.value = 'Digite um valor de pelo menos R$ 1,00'
-    return
-  }
-  if (amount > 5000) {
-    mimoGiftError.value = 'Valor máximo R$ 5.000,00'
-    return
-  }
+  mimoGiftError.value = amount ? mimoAmountError(amount) : 'Digite um valor válido, como 30,00.'
+  if (!mimoGiftError.value && navigator.onLine === false) mimoGiftError.value = t('linksOffline')
+  if (mimoGiftError.value) return
   const msg = String(mimoGiftMessage.value || '').trim().slice(0, 300)
   const priceLabel = amount.toFixed(2).replace('.', ',')
   mimoGiftLoading.value = true
-  selectedChatPlan.value = {
-    key: 'mimo_gift',
-    title: 'Mimo pra Wanessa',
-    desc: msg || 'presente',
-    price: amount,
-    priceLabel,
-  }
-  selectedPack.value = {
-    key: 'mimo_gift',
-    label: 'Mimo pra Wanessa',
-    price: priceLabel,
-  }
   try {
     let visitor_id: string | null = null
     try { visitor_id = getOrCreateVisitorId() } catch { visitor_id = null }
@@ -2930,6 +2852,8 @@ async function sendMimoGift() {
       error?: string
     }>('/api/checkout/pix', {
       method: 'POST',
+      timeout: 25000,
+      retry: 0,
       body: {
         plan_key: 'mimo_gift',
         amount,
@@ -2939,7 +2863,21 @@ async function sendMimoGift() {
         metadata: { message: msg || null },
       },
     })
-    if (!res?.ok || !res.pix_code) throw new Error(res?.error || 'Falha ao gerar PIX')
+    if (!res?.ok || typeof res.pix_code !== 'string' || !res.pix_code.trim() || !(res.payment_id || res.external_id)) {
+      throw new Error('Invalid Pix response')
+    }
+    selectedChatPlan.value = {
+      key: 'mimo_gift',
+      title: 'Mimo pra Wanessa',
+      desc: msg || 'presente',
+      price: amount,
+      priceLabel,
+    }
+    selectedPack.value = {
+      key: 'mimo_gift',
+      label: 'Mimo pra Wanessa',
+      price: priceLabel,
+    }
     try { metaInitiateCheckout('mimo_gift', amount, 'Mimo pra Wanessa') } catch {}
     pixPaid.value = false
     pixCopyCode.value = res.pix_code
@@ -2974,8 +2912,7 @@ async function sendMimoGift() {
       }, 5000)
     }
   } catch (e: any) {
-    mimoGiftError.value = e?.data?.statusMessage || e?.message || 'Não deu pra gerar o PIX agora'
-    showToast(mimoGiftError.value, 'error')
+    mimoGiftError.value = mimoCheckoutError(e)
   } finally {
     mimoGiftLoading.value = false
   }
@@ -6373,6 +6310,16 @@ const logoTgPurple = LOGO_TG_PURPLE
 const gallery = ['/model.jpg', '/hero-1.jpg', '/hero-2.jpg', '/hero-3.jpg']
 const photoIndex = ref(0)
 const heroImageLoaded = ref(false)
+const heroFailed = ref(false)
+const heroUseOriginal = ref(false)
+function retryHero() {
+  heroUseOriginal.value = true
+  heroImageLoaded.value = false
+  heroFailed.value = false
+}
+function notifyOffline() {
+  if (linksMenu.value && !showMimoGiftModal.value) showToast(t('linksOffline'), 'error')
+}
 const heroPhoto = ref<HTMLImageElement | null>(null)
 let photoTimer: ReturnType<typeof setInterval> | null = null
 
@@ -6940,49 +6887,11 @@ function onCardClick(label: string, url: string, platform?: 'privsex' | 'telegra
     }
   } catch {}
 }
-function onPlatformCardClick(event: MouseEvent, platform: 'privsex' | 'telegram') {
-  event.preventDefault()
-  platformModalTrigger.value = event.currentTarget as HTMLAnchorElement
-  activePlatformInfo.value = platform
-  const label = platform === 'privsex' ? 'PrivSex' : 'Telegram Bot'
-  const url = platform === 'privsex' ? privsexUrl : vipBotUrl
-  track('link_view', {
-    label: `${label} info modal`,
-    url,
-    offer_slug: platform === 'privsex' ? 'privsex' : 'telegram_vip',
-    metadata: { platform, funnel_stage: 'modal_open' },
-  })
-  nextTick(() => platformModalCloseButton.value?.focus())
-}
 function buildVipBotHref() {
   const visitorId = getOrCreateVisitorId()
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(visitorId)
     ? `https://t.me/wanessavipxbot?start=pagina_${visitorId}`
     : vipBotUrl
-}
-function closePlatformInfo() {
-  activePlatformInfo.value = null
-  nextTick(() => platformModalTrigger.value?.focus())
-}
-function trapPlatformModalFocus(event: KeyboardEvent) {
-  if (event.key === 'Escape') {
-    event.preventDefault()
-    closePlatformInfo()
-    return
-  }
-  if (event.key !== 'Tab') return
-  const panel = event.currentTarget as HTMLElement
-  const focusable = [...panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')]
-  const first = focusable[0]
-  const last = focusable[focusable.length - 1]
-  if (!first || !last) return
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault()
-    last.focus()
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault()
-    first.focus()
-  }
 }
 function attachLogo(l: LinkItem): LinkItem {
   const lab = (l.label || '').toLowerCase()
@@ -6995,7 +6904,7 @@ function attachLogo(l: LinkItem): LinkItem {
 function applyServerConfig(data: any) {
   if (!data) return
   config.name = data.name || config.name
-  const incomingBio = (data.bio || '').trim()
+  const incomingBio = typeof data.bio === 'string' ? data.bio.trim() : ''
   const isGeneric = /creator|conteúdo\s*&?\s*links|content\s*&?\s*links|língua\s*bifurcada|resto\s*tu\s*descobre/i.test(incomingBio)
   config.bio = !incomingBio || isGeneric ? '' : incomingBio
   config.highlight_label = String(data.highlight_label || '').trim() || DEFAULT_HIGHLIGHT
@@ -7023,7 +6932,7 @@ function applyServerConfig(data: any) {
     if (!config.links.length) config.links = DEFAULT_LINKS.map(attachLogo)
   } else config.links = DEFAULT_LINKS.map(attachLogo)
 }
-const { data: remoteConfig } = await useAsyncData('link-page-config', () => $fetch<any>('/api/config').catch(() => null))
+const { data: remoteConfig } = await useAsyncData('link-page-config', () => $fetch<any>('/api/config', { timeout: 5000, retry: 0 }).catch(() => null))
 if (remoteConfig.value) applyServerConfig(remoteConfig.value)
 else config.links = DEFAULT_LINKS.map(attachLogo)
 configReady.value = true
@@ -7034,7 +6943,12 @@ async function warmSyncPay() {
 // LIFECYCLE (mounted / route)
 // =============================================================================
 onMounted(async () => {
-  if (heroPhoto.value?.complete) heroImageLoaded.value = true
+  if (heroPhoto.value?.complete) {
+    heroFailed.value = !heroPhoto.value.naturalWidth
+    heroImageLoaded.value = true
+  }
+  window.addEventListener('offline', notifyOffline)
+  if (navigator.onLine === false) notifyOffline()
   // Alinha a tradução hidratada com a preferência real do navegador do visitante.
   locale.value = detectLocale()
   isBrazilianPortugueseBrowser.value = browserUsesBrazilianPortuguese()
@@ -7186,11 +7100,10 @@ onMounted(async () => {
   photoTimer = setInterval(() => { photoIndex.value = (photoIndex.value + 1) % gallery.length }, 5500)
 })
 onUnmounted(() => {
+  window.removeEventListener('offline', notifyOffline)
   if (photoTimer) clearInterval(photoTimer)
   if (typingTimer) clearTimeout(typingTimer)
   if (toastTimer) clearTimeout(toastTimer)
-  document.documentElement.classList.remove('platform-modal-open')
-  document.body.classList.remove('platform-modal-open')
 })
 function openLogin() {
   if (isAdmin.value) {

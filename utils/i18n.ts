@@ -64,6 +64,8 @@ type Dict = Record<string, string>
 
 // --- PT-BR (Brasil) ---
 const pt: Dict = {
+  retryPhoto: 'Tentar carregar a foto novamente',
+  linksOffline: 'Sem conexão. Confira sua internet e tente novamente.',
   shareTitle: 'Wanessa | links oficiais',
   shareDescription: 'Acesse meus perfis oficiais na PrivSex e no Telegram. Todos os meus links em um só lugar.',
   platformsHeading: 'Escolha onde acessar meu conteúdo exclusivo',
@@ -74,7 +76,7 @@ const pt: Dict = {
   platformTelegramTitle: 'Meu canal VIP privado',
   platformInfoTelegram: 'O acesso ao canal VIP é pago. Tem conteúdo novo toda semana; no Telegram, você verá a oferta, os planos e os valores.',
   platformAccessTelegram: 'Ver oferta VIP e planos →',
-  socialLinksLabel: 'Me encontre nas redes',
+  socialLinksLabel: 'Minhas redes sociais',
   socialLinksNav: 'Redes sociais',
   xProfileLabel: 'Perfil no X',
   instagramProfileLabel: 'Perfil no Instagram',
@@ -195,6 +197,8 @@ const pt: Dict = {
 
 // --- English ---
 const en: Dict = {
+  retryPhoto: 'Try loading the photo again',
+  linksOffline: 'You’re offline. Check your internet connection and try again.',
   shareTitle: 'Wanessa | Official links',
   shareDescription: 'Find my official PrivSex and Telegram profiles, with all my links in one place.',
   platformsHeading: 'Choose where to access my exclusive content',
@@ -328,6 +332,8 @@ const en: Dict = {
 // --- Español (herda en + overrides) ---
 const es: Dict = {
   ...en,
+  retryPhoto: 'Volver a cargar la foto',
+  linksOffline: 'Sin conexión. Comprueba tu conexión a internet e inténtalo de nuevo.',
   shareTitle: 'Wanessa | Enlaces oficiales',
   shareDescription: 'Encuentra mis perfiles oficiales de PrivSex y Telegram, con todos mis enlaces en un solo lugar.',
   platformsHeading: 'Elige dónde acceder a mi contenido exclusivo',
@@ -456,6 +462,8 @@ const es: Dict = {
 // --- Français ---
 const fr: Dict = {
   ...en,
+  retryPhoto: 'Réessayer de charger la photo',
+  linksOffline: 'Vous êtes hors ligne. Vérifiez votre connexion Internet et réessayez.',
   shareTitle: 'Wanessa | Liens officiels',
   shareDescription: 'Retrouvez mes profils officiels PrivSex et Telegram, avec tous mes liens au même endroit.',
   platformsHeading: 'Choisissez où accéder à mon contenu exclusif',
@@ -516,6 +524,8 @@ const fr: Dict = {
 // --- Deutsch ---
 const de: Dict = {
   ...en,
+  retryPhoto: 'Foto erneut laden',
+  linksOffline: 'Du bist offline. Überprüfe deine Internetverbindung und versuche es erneut.',
   shareTitle: 'Wanessa | Offizielle Links',
   shareDescription: 'Finde meine offiziellen Profile bei PrivSex und Telegram – alle Links an einem Ort.',
   platformsHeading: 'Wähle, wo du auf meine exklusiven Inhalte zugreifen kannst',
@@ -577,6 +587,8 @@ const de: Dict = {
 // --- Italiano ---
 const it: Dict = {
   ...en,
+  retryPhoto: 'Riprova a caricare la foto',
+  linksOffline: 'Sei offline. Controlla la connessione Internet e riprova.',
   shareTitle: 'Wanessa | Link ufficiali',
   shareDescription: 'Trova i miei profili ufficiali su PrivSex e Telegram, con tutti i link in un unico posto.',
   platformsHeading: 'Scegli dove accedere ai miei contenuti esclusivi',
@@ -637,6 +649,8 @@ const it: Dict = {
 
 const nl: Dict = {
   ...en,
+  retryPhoto: 'Foto opnieuw laden',
+  linksOffline: 'Je bent offline. Controleer je internetverbinding en probeer het opnieuw.',
   shareTitle: 'Wanessa | Officiële links',
   shareDescription: 'Vind mijn officiële PrivSex- en Telegram-profielen, met al mijn links op één plek.',
   platformsHeading: 'Kies waar je toegang wilt tot mijn exclusieve content',
@@ -651,6 +665,8 @@ const nl: Dict = {
 
 const sv: Dict = {
   ...en,
+  retryPhoto: 'Försök läsa in fotot igen',
+  linksOffline: 'Du är offline. Kontrollera din internetanslutning och försök igen.',
   shareTitle: 'Wanessa | Officiella länkar',
   shareDescription: 'Hitta mina officiella PrivSex- och Telegram-profiler, med alla mina länkar på ett ställe.',
   platformsHeading: 'Välj var du vill ta del av mitt exklusiva innehåll',
@@ -665,6 +681,8 @@ const sv: Dict = {
 
 const no: Dict = {
   ...en,
+  retryPhoto: 'Prøv å laste inn bildet på nytt',
+  linksOffline: 'Du er frakoblet. Sjekk internettforbindelsen og prøv igjen.',
   shareTitle: 'Wanessa | Offisielle lenker',
   shareDescription: 'Finn mine offisielle PrivSex- og Telegram-profiler, med alle lenkene mine på ett sted.',
   platformsHeading: 'Velg hvor du vil få tilgang til det eksklusive innholdet mitt',
@@ -679,6 +697,8 @@ const no: Dict = {
 
 const da: Dict = {
   ...en,
+  retryPhoto: 'Prøv at indlæse billedet igen',
+  linksOffline: 'Du er offline. Tjek din internetforbindelse, og prøv igen.',
   shareTitle: 'Wanessa | Officielle links',
   shareDescription: 'Find mine officielle PrivSex- og Telegram-profiler med alle mine links samlet ét sted.',
   platformsHeading: 'Vælg, hvor du vil få adgang til mit eksklusive indhold',
@@ -693,6 +713,8 @@ const da: Dict = {
 
 const fi: Dict = {
   ...en,
+  retryPhoto: 'Yritä ladata kuva uudelleen',
+  linksOffline: 'Ei verkkoyhteyttä. Tarkista internetyhteytesi ja yritä uudelleen.',
   shareTitle: 'Wanessa | Viralliset linkit',
   shareDescription: 'Löydä viralliset PrivSex- ja Telegram-profiilini sekä kaikki linkkini yhdestä paikasta.',
   platformsHeading: 'Valitse, mistä haluat käyttää eksklusiivista sisältöäni',
@@ -707,6 +729,8 @@ const fi: Dict = {
 
 const pl: Dict = {
   ...en,
+  retryPhoto: 'Spróbuj ponownie wczytać zdjęcie',
+  linksOffline: 'Brak połączenia. Sprawdź połączenie z internetem i spróbuj ponownie.',
   shareTitle: 'Wanessa | Oficjalne linki',
   shareDescription: 'Znajdź moje oficjalne profile PrivSex i Telegram oraz wszystkie linki w jednym miejscu.',
   platformsHeading: 'Wybierz, gdzie chcesz uzyskać dostęp do moich ekskluzywnych treści',
@@ -721,6 +745,8 @@ const pl: Dict = {
 
 const cs: Dict = {
   ...en,
+  retryPhoto: 'Zkusit znovu načíst fotku',
+  linksOffline: 'Jste offline. Zkontrolujte připojení k internetu a zkuste to znovu.',
   shareTitle: 'Wanessa | Oficiální odkazy',
   shareDescription: 'Najděte mé oficiální profily na PrivSex a Telegramu i všechny odkazy na jednom místě.',
   platformsHeading: 'Vyberte, kde chcete získat přístup k mému exkluzivnímu obsahu',
@@ -735,6 +761,8 @@ const cs: Dict = {
 
 const el: Dict = {
   ...en,
+  retryPhoto: 'Νέα προσπάθεια φόρτωσης της φωτογραφίας',
+  linksOffline: 'Δεν υπάρχει σύνδεση. Έλεγξε τη σύνδεσή σου στο διαδίκτυο και δοκίμασε ξανά.',
   shareTitle: 'Wanessa | Επίσημοι σύνδεσμοι',
   shareDescription: 'Βρείτε τα επίσημα προφίλ μου στο PrivSex και στο Telegram, μαζί με όλους τους συνδέσμους μου σε ένα σημείο.',
   platformsHeading: 'Επιλέξτε πού θα αποκτήσετε πρόσβαση στο αποκλειστικό μου περιεχόμενο',
@@ -749,6 +777,8 @@ const el: Dict = {
 
 const ro: Dict = {
   ...en,
+  retryPhoto: 'Încearcă să încarci din nou fotografia',
+  linksOffline: 'Ești offline. Verifică conexiunea la internet și încearcă din nou.',
   shareTitle: 'Wanessa | Linkuri oficiale',
   shareDescription: 'Găsește profilurile mele oficiale de pe PrivSex și Telegram, cu toate linkurile într-un singur loc.',
   platformsHeading: 'Alege unde vrei să accesezi conținutul meu exclusiv',
@@ -763,6 +793,8 @@ const ro: Dict = {
 
 const hu: Dict = {
   ...en,
+  retryPhoto: 'Fotó újbóli betöltése',
+  linksOffline: 'Nincs kapcsolat. Ellenőrizd az internetkapcsolatodat, és próbáld újra.',
   shareTitle: 'Wanessa | Hivatalos linkek',
   shareDescription: 'Itt találod a hivatalos PrivSex- és Telegram-profilomat, valamint az összes linkemet egy helyen.',
   platformsHeading: 'Válaszd ki, hol szeretnéd elérni az exkluzív tartalmaimat',

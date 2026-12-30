@@ -1,0 +1,76 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { mountLinkMotion } from '../utils/link-motion.mjs'
+
+// Exercise the gesture guard even when all motion is disabled.
+function menu(t) {
+  class Box extends EventTarget {
+    style = { setProperty() {}, removeProperty() {} }
+    getBoundingClientRect() {
+      return { x: 0, y: 0, left: 0, top: 0, width: 320, height: 80, right: 320, bottom: 80 }
+    }
+  }
+  const card = new Box()
+  card.closest = selector => selector === '.offer-link' ? card : null
+  card.querySelector = () => null
+  const root = new Box()
+  root.querySelectorAll = selector => selector === '.offer-link' ? [card] : []
+  root.contains = node => node === card
+  const media = Object.assign(new EventTarget(), { matches: true })
+  const window = Object.assign(new EventTarget(), { matchMedia: () => media })
+  const document = Object.assign(new EventTarget(), { hidden: false, visibilityState: 'visible' })
+  const mocks = { window, document, Element: Box, requestAnimationFrame: () => 1, cancelAnimationFrame() {} }
+  for (const [key, value] of Object.entries(mocks)) {
+    const saved = Object.getOwnPropertyDescriptor(globalThis, key)
+    Object.defineProperty(globalThis, key, { configurable: true, value })
+    t.after(() => saved ? Object.defineProperty(globalThis, key, saved) : delete globalThis[key])
+  }
+  const cleanup = mountLinkMotion(root)
+  function send(type, y = 20, detail = 1) {
+    const event = Object.assign(new Event(type, { cancelable: true, bubbles: true }), {
+      clientX: 50, clientY: y, pointerType: detail ? 'touch' : '', pointerId: 1,
+      isPrimary: true, button: 0, detail,
+    })
+    Object.defineProperty(event, 'target', { value: card })
+    const receiver = type === 'pointerdown' || type === 'click' ? root : window
+    return receiver.dispatchEvent(event)
+  }
+  function drag() {
+    assert.equal(send('pointerdown'), true)
+    assert.equal(send('pointermove', 52), true, 'native scrolling must stay available')
+    send('pointerup', 52)
+  }
+  return { send, drag, cleanup }
+}
+
+test('a touch drag cancels the synthetic click and leaves scrolling and the next tap intact', t => {
+  const { send, drag, cleanup } = menu(t)
+  drag()
+  assert.equal(send('click', 52), false)
+  send('pointerdown')
+  send('pointerup', 22)
+  assert.equal(send('click', 22), true)
+  cleanup()
+})
+
+test('keyboard activation survives a drag and cleanup removes gesture interception', t => {
+  const { send, drag, cleanup } = menu(t)
+  drag()
+  assert.equal(send('click', 20, 0), true)
+  drag()
+  cleanup()
+  assert.equal(send('click', 52), true)
+  drag()
+  assert.equal(send('click', 52), true)
+})
+
+test('native scrolling can cancel a touch without triggering a link', t => {
+  const { send, cleanup } = menu(t)
+  send('pointerdown')
+  send('pointercancel')
+  assert.equal(send('click'), false)
+  send('pointerdown')
+  send('pointerup')
+  assert.equal(send('click'), true)
+  cleanup()
+})

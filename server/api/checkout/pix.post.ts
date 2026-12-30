@@ -15,6 +15,7 @@
  * Sem credenciais SyncPay válidas → 503 (não gera QR falso).
  */
 import { useServiceSupabase, getClientIp } from '../../utils/supabase'
+import { mimoAmountError } from '../../../utils/mimo-amount.mjs'
 
 // Valores default por plan_key (chat_quick = desbloqueio do chat pago)
 const PLAN_FALLBACK: Record<string, { title: string; amount: number }> = {
@@ -157,6 +158,10 @@ export default defineEventHandler(async (event) => {
   const planKey = String(body?.plan_key || '').trim() || 'custom'
   const plan = PLAN_FALLBACK[planKey]
   const amount = Number(body?.amount)
+  if (planKey === 'mimo_gift') {
+    const error = mimoAmountError(amount)
+    if (error) throw createError({ statusCode: 400, statusMessage: 'Invalid gift amount', message: error })
+  }
   const isFixedVipPlan = planKey.startsWith('vip_')
   const finalAmount = isFixedVipPlan
     ? plan?.amount
@@ -281,6 +286,9 @@ export default defineEventHandler(async (event) => {
 
 
   // Sem SyncPay válido → erro explícito (não gera QR falso de telefone)
+  if (planKey === 'mimo_gift') {
+    throw createError({ statusCode: 503, statusMessage: 'Pix unavailable' })
+  }
   const reason = hasId && hasSecret
     ? 'SyncPay respondeu com erro. Confira client_id/secret e permissões da API.'
     : 'Credenciais SyncPay ausentes no projeto links. Adicione SYNCPAY_CLIENT_ID e SYNCPAY_CLIENT_SECRET na Vercel (Production) ou no app_secrets.'
