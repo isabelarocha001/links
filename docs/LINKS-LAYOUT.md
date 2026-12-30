@@ -106,3 +106,9 @@ Base 31/31. tests/hero-rim.test.mjs falhou antes pelas regras ausentes. Após aj
 Produção confirmada nos dois domínios em c41600fd85ce após falha anterior da integração automática. Em assets/css/link-motion.css o brilho azul inferior introduzido em 726c3b4 dificultava a leitura. Restaurado o gradiente superior de 1c1255e e retirada a onda inferior em larguras até 700 px ou toque com ponteiro grosseiro até 950x540. Janelas estreitas também usam o layout móvel. Foto, cartões e checkout preservados.
 
 Base 32 testes. Novo teste de tests/links-scroll.test.mjs falhou antes, após ajuste 33/33 e build passaram. Chrome emulado confirmou gradiente superior sem onda inferior em 390x844 e 844x390, fundo original em 1366x768 e quatro links nos três tamanhos. Sem aparelho físico. Publicação pendente.
+
+## 2026-12-30 — Destaque do primeiro botão
+
+Em components/OfferLink.vue, trocado somente o SVG da primeira opção pelo símbolo OnlyFans de Simple Icons. Nome e destino continuam PrivSex. Em assets/css/link-motion.css, azul elétrico, borda ciano e subtítulo claro no celular e PC, após descartar a prévia azul-gelo. Sem mudança de dimensões ou da foto. Risco de confusão entre a marca do ícone e o destino.
+
+Conferência no Chrome em 390x844 e 1366x768, com quatro opções visíveis. Build final, 33 testes e git diff --check aprovados. Conferidos SVG e cores do build no PC. Sessão administrativa local sem autenticação (401), página pública renderizada. Produção antes do envio em c41600f. Verificar integração Vercel após push.
