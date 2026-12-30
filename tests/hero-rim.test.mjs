@@ -1,6 +1,7 @@
 ﻿import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import postcss from 'postcss'
 import { parse } from 'vue/compiler-sfc'
 
 function component(path) {
@@ -48,6 +49,26 @@ test('desktop rim starts at the photo origin', () => {
   const base = css.match(/\.rim\s*\{([^}]*)\}/)?.[1]
   assert.match(base, /\bleft:\s*0(?:px)?\s*;/)
   assert.match(base, /\btop:\s*0(?:px)?\s*;/)
+})
+
+test('mobile hero avoids blending and filtering the active photo on Android', () => {
+  const css = postcss.parse(component('../components/HeroRim.vue').styles[0].content)
+  const mobile = {}
+  css.walkAtRules('media', media => {
+    if (!/^\(max-width:\s*700px\)$/.test(media.params)) return
+    for (const rule of media.nodes) {
+      if (rule.type !== 'rule') continue
+      for (const selector of rule.selectors) {
+        if (selector === '.lighting') {
+          rule.walkDecls('mix-blend-mode', decl => { mobile.blend = decl.value })
+        }
+        if (selector === ':global(.photo-frame picture > .hero-photo.is-active)') {
+          rule.walkDecls('filter', decl => { mobile.filter = decl.value })
+        }
+      }
+    }
+  })
+  assert.deepEqual(mobile, { blend: 'normal', filter: 'none' })
 })
 
 test('short landscape hero keeps the signature clear of the face', () => {

@@ -137,6 +137,10 @@ const exterior = 'M10 12H380V382H10Z ' + outline.replace('M97', 'L95 227 L97').r
 }
 /* Match cover and object-position on the square hero, even in short webviews. */
 @media (max-width: 700px) {
+  /* Avoid blending and filtering the photo on Android while keeping the beat scale. */
+  .lighting { mix-blend-mode: normal; }
+  :global(.photo-frame picture > .hero-photo.is-active) { filter: none; }
+
   @supports (width: 1cqw) {
     .rim {
       width: max(100cqw, 100cqh);

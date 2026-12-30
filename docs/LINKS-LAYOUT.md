@@ -94,3 +94,9 @@ Commit anterior 6833896 publicado no GitHub, Vercel informou Account is blocked.
 
 ### 2026-12-30 — Ondas no celular
 Base 1c1255e, publicação anterior bloqueada na Vercel. O CSS das ondas era exclusivo de desktop e o cálculo de deslocamento só considerava mouse. assets/css/link-motion.css compartilha as ondas e ajusta o espaçamento no celular. utils/link-motion.mjs usa os eventos existentes dos cartões, respeitando movimento reduzido. tests/links-scroll.test.mjs e tests/link-motion.test.mjs reproduziram as falhas antes das correções. Build e 31 testes aprovados. Chrome emulado 390x844 com arraste sintético sobre cartão, deslocamento de -7,95/-5,31 px e retorno a zero. Rolagem de 168 px sem alteração na altura da foto nem excesso horizontal. Sem teste físico. Verificar publicação automática após o push.
+
+## 2026-12-30 — Foto piscando no Chrome Android
+
+Base 726c3b4 confirmada nos dois domínios. Relato de piscadas em repouso só na foto. Sem recarga observada. Hipótese de composição gráfica, sem reprodução física. Em components/HeroRim.vue até 700 px a luz usa composição normal e a foto de picture dispensa o filtro de contraste e saturação. Pode haver leve diferença de brilho. Mantidos contorno, pulso, fundo e desktop. Sem alteração de checkout.
+
+Base 31/31. tests/hero-rim.test.mjs falhou antes pelas regras ausentes. Após ajuste, 32/32 e build passaram. Chrome emulado 390x844 em repouso, 16 capturas antes e 16 depois (estas com reação ao áudio), sem foto preta nos dois conjuntos. Estilos confirmados em 360x800 e 1366x768. Pendente publicação automática e validação no aparelho afetado, observando a foto antes e após iniciar a música por vários ciclos.
