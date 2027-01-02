@@ -125,7 +125,11 @@ Base 67e1e48 confirmada nos dois domínios. Após o cancelamento do ponteiro pel
 
 Base 34 testes. Falhas reproduzidas antes do ajuste em tests/link-motion.test.mjs e tests/links-scroll.test.mjs. Após ajuste, build aprovado e 37 testes passaram também na retomada. Chrome, quadro local 393x851, rolar de 0 a 140 px e voltar em 55 quadros com música. Alterações de estilo na moldura de 97 antes para 1 e 3 em duas medições depois. Topo de 12 para 0 px, altura 430 px. Animações pausaram e retomaram, sem deslocamento relativo. A imagem permaneceu carregada. Isso não mede FPS nem exclui falhas de composição no Xiaomi. A captura por recorte falhou e o conector ficou indisponível após a troca de conta. Pendente conferir no aparelho físico com a barra do Chrome recolhendo e expandindo. Publicação automática a verificar.
 
+Registro local pós-envio. GitHub main 33e02416da4ecbcf648eca01aff392b62dd7fd36. Vercel links informou Account is blocked, sem ID de publicação bem-sucedida. Ambos os domínios permanecem em 67e1e48763d6.
+
 2027-01-01. Em OfferLink.vue e link-motion.css, o botão PrivSex usa o P azul do favicon em base branca para contraste. Conferir .o0 .mark no Chrome. Nome, destino e outros botões preservados. Prévia local na aba aberta, sem deploy.
 
 2027-01-01. Removida a trilha da home em app.vue a pedido do usuário. Mantidos movimentos de interação e áudio de mensagens. tests/links-release.test.mjs verifica ausência da trilha e do player. Dois testes falharam antes da remoção. Sem deploy.
 P ampliado para 82% da base. Prévia Chrome 390 × 844, SVG de 36 px em 44 px. 37 testes passaram.
+
+2027-01-01. app.vue e link-motion.css colocam o rodapé social após a primeira tela e aumentam intervalos com espaço disponível no celular. home-locales.test.mjs falhou antes e passou depois. 38 testes passaram. Prévia Chrome de 320 × 568 a 430 × 932 e PC 1920 × 889 com Enviar mimo inteiro em pt-BR. Erro HTTP 401 preexistente, sem teste em aparelho físico ou deploy.

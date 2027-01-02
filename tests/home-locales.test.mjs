@@ -56,3 +56,10 @@ test('footer includes the copyright symbol and current year with the creator nam
   const footer = pathToClass(descriptor.template.ast, 'bio-copy').at(-1)
   assert.match(footer.loc.source, /© {{ new Date\(\)\.getUTCFullYear\(\) }} Wanessa/)
 })
+
+test('social footer follows the first viewport outside the offer container', () => {
+  const path = pathToClass(descriptor.template.ast, 'wanessa-socials')
+  assert.ok(path)
+  assert.ok(!path.some(node => node.tag === 'main'))
+  assert.match(read('../assets/css/link-motion.css'), /grid-template-rows: minmax\(100lvh, auto\) auto/)
+})
