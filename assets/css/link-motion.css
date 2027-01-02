@@ -260,3 +260,6 @@
     zoom:clamp(1,min(tan(atan2(100vw,1920px)),tan(atan2(100svh,900px))),2);
   }
 }
+
+#links-main-cards .offer-link.o0 .mark { background: #fff; }
+#links-main-cards .offer-link.o0 .mark svg { width: 82%; height: 82%; }

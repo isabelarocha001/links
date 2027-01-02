@@ -1326,8 +1326,6 @@ const isIsolatedRoute = computed(() => {
 })
 import '~/assets/css/links-page.css'
 import '~/assets/css/link-motion.css'
-import soundtrack from './assets/links-theme.mp3?url'
-import { mountLinkAudio } from '~/utils/link-audio.mjs'
 import { mountLinkMotion } from '~/utils/link-motion.mjs'
 import { bindMimoViewport } from '~/utils/mimo-viewport.mjs'
 import { MIMO_MINIMUM_LABEL, mimoAmountError, parseMimoAmount, mimoCheckoutError } from '~/utils/mimo-amount.mjs'
@@ -1837,29 +1835,7 @@ const linksMenu = ref<HTMLElement | null>(null)
 watch(linksMenu, (root, _, onCleanup) => {
   if (!root) return
   const stopMotion = mountLinkMotion(root)
-  const linksPage = root.closest('.page')
-  let averageHigh = 0
-  let averageLow = 0
-  let lastSample = 0
-  const stopAudio = route.path === '/' ? mountLinkAudio(new Audio(soundtrack), document, (level: number, treble: number) => {
-    if (linksPage?.classList.contains('links-scrolling')) return
-    const style = heroPhoto.value?.closest<HTMLElement>('.photo-frame')?.style
-    if (!style) return
-    const now = performance.now()
-    const blend = 1 - Math.exp((lastSample - now) / 450)
-    lastSample = now
-    averageLow += (level - averageLow) * blend
-    averageHigh += (treble - averageHigh) * blend
-    const beat = Math.min(1, Math.max(0, (level - averageLow) * 5))
-    const shimmer = Math.min(1, Math.max(0, (treble - averageHigh) * 12))
-    style.setProperty('--beat-scale', (1 + beat * .012).toFixed(4))
-    style.setProperty('--treble', shimmer.toFixed(2))
-    style.setProperty('--rim-intensity', Math.min(1, .49 + .42 * level + .23 * shimmer).toFixed(2))
-  }) : null
-  onCleanup(() => {
-    stopMotion()
-    stopAudio?.()
-  })
+  onCleanup(stopMotion)
 }, { flush: 'post' })
 const flowConversationUrl = 'https://flowtelegram.vercel.app/wanessa'
 const vipBotUrl = 'https://t.me/wanessavipxbot?start=pagina'
